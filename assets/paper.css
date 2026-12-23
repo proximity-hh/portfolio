@@ -972,14 +972,3 @@ b, strong{ font-weight:500; }
 .cs-thread a b, .persona-id b{ font-weight:400; }
 button, input, select, textarea{ font-family:inherit; }
 .intro{ text-wrap:balance; max-width:44ch; }
-
-/* Propr demo camera: a simulated cursor and eased zooms, like a screen recording */
-.pr .stage .cam{ position:relative; transform-origin:0 0; transition:transform 1100ms cubic-bezier(.45,0,.15,1); will-change:transform; }
-.pr .cam-cursor{ position:absolute; left:0; top:0; z-index:40; width:0; height:0; pointer-events:none; transition:transform 720ms cubic-bezier(.45,0,.15,1); }
-.pr .cam-cursor svg{ position:absolute; left:-5px; top:-3px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.35)); transition:transform 120ms cubic-bezier(.45,0,.15,1); transform-origin:5px 3px; }
-.pr .cam-cursor i{ position:absolute; left:-14px; top:-14px; width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.28); opacity:0; transform:scale(.4); }
-.pr .cam-cursor.down svg{ transform:scale(.86); }
-.pr .cam-cursor.down i{ animation:cam-ring 520ms cubic-bezier(.45,0,.15,1); }
-@keyframes cam-ring{ 0%{ opacity:.9; transform:scale(.4); } 100%{ opacity:0; transform:scale(1.5); } }
-.pr .stage, .pr .stage *{ cursor:default; }
-@media (prefers-reduced-motion:reduce){ .pr .stage .cam, .pr .cam-cursor{ transition:none; } }
