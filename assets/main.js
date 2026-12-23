@@ -84,13 +84,13 @@
   });
 })();
 
-/* Lantern cursor: a small dot marks the exact click point; a tiny lantern hangs from it on a string
-   and swings like a pendulum as you move. Over anything clickable the dot opens into a ring and the lantern lights. */
+/* Lantern cursor: a small dot marks the exact click point, with a tiny lantern tucked beside it.
+   Nothing lags or swings. Over anything clickable the dot opens into a ring and the lantern lights. */
 (function(){
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var el = document.createElement('div'); el.className = 'lc'; el.setAttribute('aria-hidden','true');
-  el.innerHTML = '<i class="lc-dot"></i><div class="lc-arm"><i class="lc-str"></i><div class="lc-lan"><i class="lc-glow"></i>'
+  el.innerHTML = '<i class="lc-dot"></i><div class="lc-arm"><div class="lc-lan"><i class="lc-glow"></i>'
    + '<svg viewBox="0 0 16 24"><defs>'
    + '<radialGradient id="lcOff" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#EFA77A"/><stop offset="1" stop-color="#B8432A"/></radialGradient>'
    + '<radialGradient id="lcOn" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#FFF6E0"/><stop offset=".45" stop-color="#FBC274"/><stop offset="1" stop-color="#E0592C"/></radialGradient></defs>'
@@ -103,18 +103,16 @@
    + '</svg></div></div>';
   document.body.appendChild(el);
   document.documentElement.classList.add('lc-on');
-  var arm = el.querySelector('.lc-arm');
-  var x = -100, y = -100, px = 0, pvx = 0, ang = 0, w = 0, seen = false, t0 = performance.now();
+  var x = -100, y = -100;
   var HOT = 'a, button, summary, label, select, [role="button"], [role="tab"], .proj, .case, .pill';
   addEventListener('mousemove', function(e){
     x = e.clientX; y = e.clientY;
-    if (!seen){ px = x; seen = true; }
     el.classList.add('show');
     var t = e.target.closest ? e.target.closest(HOT) : null;
     el.classList.toggle('lit', !!t);
   }, { passive:true });
   document.addEventListener('mouseleave', function(){ el.classList.remove('show'); });
-  addEventListener('mousedown', function(){ el.classList.add('press'); w += (Math.random() < .5 ? -1 : 1) * 2.2; });
+  addEventListener('mousedown', function(){ el.classList.add('press'); });
   addEventListener('mouseup', function(e){
     el.classList.remove('press');
     if (reduce) return;
@@ -125,17 +123,8 @@
       document.body.appendChild(s); setTimeout(function(n){ n.remove(); }.bind(null, s), 520);
     }
   });
-  function frame(now){
-    var vx = x - px; px = x;
-    if (!reduce){
-      // pendulum hung from a moving point: sideways acceleration swings it, gravity brings it back
-      var ax = vx - pvx; pvx = vx;
-      var idle = Math.sin((now - t0) / 900) * .35;
-      w += -0.045 * Math.sin((ang - idle) * Math.PI / 180) * 57.3 + ax * 0.9 + vx * 0.08;
-      w *= 0.9; ang = Math.max(-60, Math.min(60, ang + w));
-    }
+  function frame(){
     el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-    arm.style.transform = 'rotate(' + ang.toFixed(2) + 'deg)';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

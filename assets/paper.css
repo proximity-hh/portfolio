@@ -981,3 +981,11 @@ html.lc-on, html.lc-on *{ cursor:none !important; }
 html[data-theme="night"] .lc-dot{ background:var(--ink); box-shadow:0 0 0 1.5px var(--paper); }
 html[data-theme="night"] .lc .lit-body{ opacity:.6; }
 html[data-theme="night"] .lc.lit .lit-body{ opacity:1; }
+
+/* lantern sits still beside the pointer, never over it */
+.lc-arm{ transform:none !important; }
+.lc-lan{ left:7px; top:8px; width:12px; height:18px; transform-origin:0 0; }
+.lc.lit .lc-lan{ left:11px; top:11px; transform:none; }
+.lc svg{ width:12px; height:18px; }
+.lc-glow{ left:6px; top:8px; width:34px; height:34px; margin:-17px 0 0 -17px; }
+.lc-dot, .lc-lan, .lc-glow{ transition-duration:160ms; }
