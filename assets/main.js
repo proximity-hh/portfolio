@@ -181,3 +181,13 @@
     });
   });
 })();
+
+/* Work previews play only while on screen, and not at all for reduced motion */
+(function(){
+  var vids = [].slice.call(document.querySelectorAll('.work-media video'));
+  if (!vids.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ vids.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); }); return; }
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, { threshold:.15 });
+  vids.forEach(function(v){ v.muted = true; io.observe(v); });
+})();
