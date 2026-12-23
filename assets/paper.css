@@ -466,22 +466,6 @@ main > .strand + *{ position:relative; z-index:1; }
 @media (prefers-reduced-motion:reduce){ .caret{ display:none; } }
 
 /* ---------- lantern cursor: centred on the click point, tilts slightly, lights over clickable things ---------- */
-html.lc-on, html.lc-on *{ cursor:none !important; }
-.lc{ position:fixed; left:0; top:0; z-index:9999; pointer-events:none; width:0; height:0; opacity:0; transition:opacity 200ms var(--pe); will-change:transform; }
-.lc.show{ opacity:1; }
-.lc-in{ position:absolute; left:-15px; top:-31px; width:30px; height:58px; transform-origin:15px 31px; transform:rotate(var(--tilt,0deg)) scale(1); transition:transform 160ms var(--pe); }
-.lc-glow{ position:absolute; left:15px; top:31px; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%;
-  background:radial-gradient(circle, rgba(242,178,74,.6), rgba(242,178,74,0) 68%); opacity:0; transform:scale(.6); transition:opacity 220ms var(--pe), transform 220ms var(--pe); }
-.lc svg{ position:absolute; left:0; top:0; width:30px; height:58px; overflow:visible; }
-.lc .lit-body{ opacity:0; transition:opacity 220ms var(--pe); }
-.lc.lit .lit-body{ opacity:1; }
-.lc.lit .lc-glow{ opacity:1; transform:scale(1); animation:flicker 2.4s ease-in-out infinite; }
-.lc.lit .lc-in{ transform:rotate(var(--tilt,0deg)) scale(1.1); }
-.lc.press .lc-in{ transform:rotate(var(--tilt,0deg)) scale(.88); }
-@keyframes flicker{ 0%,100%{ opacity:1; } 30%{ opacity:.82; } 55%{ opacity:.95; } 70%{ opacity:.8; } }
-.lc-ping{ position:fixed; z-index:9998; pointer-events:none; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; border:2px solid var(--gold);
-  animation:ping 520ms var(--pe) forwards; }
-@keyframes ping{ to{ transform:scale(5); opacity:0; } }
 .greet{ position:relative; }
 .caret{ position:absolute; right:-.07em; bottom:.06em; margin:0; transform:none; }
 .greet{ margin-right:.1em; } .caret{ right:-.07em; }
@@ -690,8 +674,6 @@ html.dimming .lanterns .halo, html.dimming .strand .halo{ animation:dimSoft 1200
 .dusk-flare{ background:radial-gradient(circle, rgba(255,214,140,.45), rgba(242,150,60,.18) 40%, rgba(242,150,60,.05) 65%, rgba(242,150,60,0) 75%); animation:flare 1200ms cubic-bezier(.2,.7,.2,1) forwards; }
 .sky-l{ box-shadow:0 0 14px 4px rgba(242,178,74,.28), 0 0 36px 12px rgba(242,178,74,.12); }
 /* cursor glow: soft falloff, gentle pulse instead of flicker */
-.lc-glow{ background:radial-gradient(circle, rgba(255,201,120,.5), rgba(245,169,74,.22) 35%, rgba(242,154,62,.07) 60%, rgba(242,154,62,0) 72%); }
-.lc.lit .lc-glow{ animation:breathe2 3s ease-in-out infinite; }
 html[data-theme="night"] .theme-t .i-lan .glow{ animation:breathe2 3s ease-in-out infinite; }
 
 /* ============================================================
@@ -719,7 +701,6 @@ html[data-theme="night"] .case:hover{ box-shadow:0 6px 0 rgba(244,234,216,.28); 
 .lanterns .ln, .strand .ln{ animation:lnFade 600ms var(--pe) both; animation-delay:calc(var(--i) * 60ms); }
 html[data-theme="night"] .star{ animation:none; opacity:.55; }
 .star:nth-child(3n){ opacity:0; } html[data-theme="night"] .star:nth-child(3n){ opacity:.3; }
-.lc.lit .lc-glow{ animation:none; opacity:.55; }
 html[data-theme="night"] .theme-t .i-lan .glow{ animation:none; opacity:.8; }
 /* transitions keep their meaning: nightfall lights the street in sequence, once */
 html.igniting .lanterns .halo, html.igniting .strand .halo{ animation:igniteSoft 1200ms var(--pe) both; animation-delay:calc(var(--i,0) * 120ms); }
@@ -972,3 +953,31 @@ b, strong{ font-weight:500; }
 .cs-thread a b, .persona-id b{ font-weight:400; }
 button, input, select, textarea{ font-family:inherit; }
 .intro{ text-wrap:balance; max-width:44ch; }
+
+
+/* ---------- lantern cursor: dot at the click point, a small lantern swinging below it ---------- */
+html.lc-on, html.lc-on *{ cursor:none !important; }
+.lc{ position:fixed; left:0; top:0; z-index:9999; pointer-events:none; width:0; height:0; opacity:0; transition:opacity 200ms var(--pe); will-change:transform; }
+.lc.show{ opacity:1; }
+.lc-dot{ position:absolute; left:-3px; top:-3px; width:6px; height:6px; border-radius:50%; background:var(--ink); box-shadow:0 0 0 1.5px var(--paper);
+  transition:transform 220ms var(--pe), background-color 220ms var(--pe), box-shadow 220ms var(--pe); }
+.lc.lit .lc-dot{ transform:scale(3.2); background:rgba(233,162,59,.16); box-shadow:inset 0 0 0 .45px var(--paper), 0 0 0 .3px rgba(28,20,17,.4); }
+.lc.press .lc-dot{ transform:scale(.7); }
+.lc.lit.press .lc-dot{ transform:scale(2.4); }
+.lc-arm{ position:absolute; left:0; top:0; width:0; height:0; transform-origin:0 0; will-change:transform; }
+.lc-str{ position:absolute; left:-.5px; top:5px; width:1px; height:9px; background:var(--ink); opacity:.55; transition:height 220ms var(--pe), top 220ms var(--pe); }
+.lc-lan{ position:absolute; left:-8px; top:14px; width:16px; height:24px; transform-origin:8px 0; transition:transform 220ms var(--pe), top 220ms var(--pe); }
+.lc.lit .lc-str{ top:11px; height:6px; }
+.lc.lit .lc-lan{ top:17px; transform:scale(1.12); }
+.lc svg{ position:absolute; left:0; top:0; width:16px; height:24px; overflow:visible; filter:drop-shadow(0 1px 1px rgba(28,20,17,.25)); }
+.lc .lit-body{ opacity:0; transition:opacity 220ms var(--pe); }
+.lc.lit .lit-body{ opacity:1; }
+.lc-glow{ position:absolute; left:8px; top:10px; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; opacity:0; transform:scale(.5);
+  background:radial-gradient(circle, rgba(255,201,120,.55), rgba(245,169,74,.2) 38%, rgba(242,154,62,0) 70%); transition:opacity 260ms var(--pe), transform 260ms var(--pe); }
+.lc.lit .lc-glow{ opacity:1; transform:scale(1); }
+.lc-spark{ position:fixed; z-index:9998; pointer-events:none; width:3px; height:3px; margin:-1.5px 0 0 -1.5px; border-radius:50%; background:var(--gold);
+  animation:lcSpark 500ms var(--pe) forwards; }
+@keyframes lcSpark{ to{ transform:translate(var(--sx), var(--sy)) scale(.3); opacity:0; } }
+html[data-theme="night"] .lc-dot{ background:var(--ink); box-shadow:0 0 0 1.5px var(--paper); }
+html[data-theme="night"] .lc .lit-body{ opacity:.6; }
+html[data-theme="night"] .lc.lit .lit-body{ opacity:1; }

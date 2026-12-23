@@ -84,31 +84,27 @@
   });
 })();
 
-/* Lantern cursor: a small paper lantern centred on the click point.
-   It tilts a little as you move (never far enough to miss a click) and lights over anything clickable. */
+/* Lantern cursor: a small dot marks the exact click point; a tiny lantern hangs from it on a string
+   and swings like a pendulum as you move. Over anything clickable the dot opens into a ring and the lantern lights. */
 (function(){
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var el = document.createElement('div'); el.className = 'lc'; el.setAttribute('aria-hidden','true');
-  el.innerHTML = '<div class="lc-in"><div class="lc-glow"></div>'
-   + '<svg viewBox="0 0 30 58"><defs>'
+  el.innerHTML = '<i class="lc-dot"></i><div class="lc-arm"><i class="lc-str"></i><div class="lc-lan"><i class="lc-glow"></i>'
+   + '<svg viewBox="0 0 16 24"><defs>'
    + '<radialGradient id="lcOff" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#EFA77A"/><stop offset="1" stop-color="#B8432A"/></radialGradient>'
    + '<radialGradient id="lcOn" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#FFF6E0"/><stop offset=".45" stop-color="#FBC274"/><stop offset="1" stop-color="#E0592C"/></radialGradient></defs>'
-   + '<line x1="15" y1="0" x2="15" y2="14" stroke="#1C1411" stroke-width="1.4" stroke-linecap="round"/>'
-   + '<rect x="9" y="14" width="12" height="4" rx="1" fill="#B3261E"/>'
-   + '<rect x="3" y="17.5" width="24" height="27" rx="11" ry="9.5" fill="url(#lcOff)" stroke="#1C1411" stroke-opacity=".55" stroke-width="1"/>'
-   + '<rect class="lit-body" x="3" y="17.5" width="24" height="27" rx="11" ry="9.5" fill="url(#lcOn)" stroke="#FBF4E6" stroke-width="1"/>'
-   + '<line x1="5.5" y1="25" x2="24.5" y2="25" stroke="#9E2418" stroke-opacity=".3" stroke-width=".8"/>'
-   + '<line x1="4" y1="31" x2="26" y2="31" stroke="#9E2418" stroke-opacity=".3" stroke-width=".8"/>'
-   + '<line x1="5.5" y1="37" x2="24.5" y2="37" stroke="#9E2418" stroke-opacity=".3" stroke-width=".8"/>'
-   + '<rect x="9" y="43.5" width="12" height="4" rx="1" fill="#B3261E"/>'
-   + '<line x1="15" y1="47.5" x2="15" y2="56" stroke="#E9A23B" stroke-width="2" stroke-linecap="round"/>'
-   + '<circle cx="15" cy="31" r="1.6" fill="#1C1411" fill-opacity=".75"/>'
-   + '</svg></div>';
+   + '<rect x="5" y="0" width="6" height="2.4" rx=".6" fill="#B3261E"/>'
+   + '<rect x="1" y="2" width="14" height="15" rx="6.5" ry="5.5" fill="url(#lcOff)"/>'
+   + '<rect class="lit-body" x="1" y="2" width="14" height="15" rx="6.5" ry="5.5" fill="url(#lcOn)"/>'
+   + '<path d="M2.5 7h11M2 11.5h12" stroke="#9E2418" stroke-opacity=".3" stroke-width=".6"/>'
+   + '<rect x="5" y="16.6" width="6" height="2.4" rx=".6" fill="#B3261E"/>'
+   + '<path d="M8 19v4.4" stroke="#E9A23B" stroke-width="1.4" stroke-linecap="round"/>'
+   + '</svg></div></div>';
   document.body.appendChild(el);
   document.documentElement.classList.add('lc-on');
-  var inner = el.querySelector('.lc-in');
-  var x = -100, y = -100, px = x, ang = 0, vel = 0, seen = false;
+  var arm = el.querySelector('.lc-arm');
+  var x = -100, y = -100, px = 0, pvx = 0, ang = 0, w = 0, seen = false, t0 = performance.now();
   var HOT = 'a, button, summary, label, select, [role="button"], [role="tab"], .proj, .case, .pill';
   addEventListener('mousemove', function(e){
     x = e.clientX; y = e.clientY;
@@ -118,21 +114,28 @@
     el.classList.toggle('lit', !!t);
   }, { passive:true });
   document.addEventListener('mouseleave', function(){ el.classList.remove('show'); });
-  addEventListener('mousedown', function(){ el.classList.add('press'); });
+  addEventListener('mousedown', function(){ el.classList.add('press'); w += (Math.random() < .5 ? -1 : 1) * 2.2; });
   addEventListener('mouseup', function(e){
     el.classList.remove('press');
     if (reduce) return;
-    var p = document.createElement('span'); p.className = 'lc-ping'; p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
-    document.body.appendChild(p); setTimeout(function(){ p.remove(); }, 600);
+    for (var i = 0; i < 5; i++){
+      var s = document.createElement('span'); s.className = 'lc-spark';
+      var a = (i / 5) * Math.PI * 2 + Math.random() * .6, d = 10 + Math.random() * 8;
+      s.style.cssText = 'left:' + e.clientX + 'px;top:' + e.clientY + 'px;--sx:' + (Math.cos(a) * d).toFixed(1) + 'px;--sy:' + (Math.sin(a) * d).toFixed(1) + 'px';
+      document.body.appendChild(s); setTimeout(function(n){ n.remove(); }.bind(null, s), 520);
+    }
   });
-  function frame(){
-    var dx = x - px; px = x;
+  function frame(now){
+    var vx = x - px; px = x;
     if (!reduce){
-      var target = Math.max(-9, Math.min(9, -dx * 0.9));
-      vel += (target - ang) * 0.14; vel *= 0.8; ang += vel;
+      // pendulum hung from a moving point: sideways acceleration swings it, gravity brings it back
+      var ax = vx - pvx; pvx = vx;
+      var idle = Math.sin((now - t0) / 900) * .35;
+      w += -0.045 * Math.sin((ang - idle) * Math.PI / 180) * 57.3 + ax * 0.9 + vx * 0.08;
+      w *= 0.9; ang = Math.max(-60, Math.min(60, ang + w));
     }
     el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-    inner.style.setProperty('--tilt', ang.toFixed(2) + 'deg');
+    arm.style.transform = 'rotate(' + ang.toFixed(2) + 'deg)';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
