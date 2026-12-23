@@ -10,10 +10,7 @@
    ============================================================ */
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/archivo-latin-400-normal.woff2') format('woff2');}
 @font-face{font-family:'Archivo';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/archivo-latin-500-normal.woff2') format('woff2');}
-@font-face{font-family:'Archivo';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/archivo-latin-600-normal.woff2') format('woff2');}
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/instrument-serif-latin-400-normal.woff2') format('woff2');}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/instrument-serif-latin-400-italic.woff2') format('woff2');}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');}
 @font-face{font-family:'Name TC';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/name-tc.woff2') format('woff2');}
 
 :root{
@@ -925,3 +922,53 @@ html[data-theme="night"] .tint-npo, html[data-theme="night"] .tint-orbit{ backgr
 .rl-more a:hover b{ color:var(--red); }
 @media (max-width:900px){ .rl-metrics{ grid-template-columns:1fr 1fr; } .rl-metrics > div:nth-child(3){ border-left:0; padding-left:0; } .rl-metrics > div:nth-child(n+3){ border-top:1px solid var(--rule); } .rl-more{ grid-template-columns:1fr; } }
 @media (max-width:620px){ .rl-grid{ grid-template-columns:1fr; } .rl-grid > div:nth-child(even){ padding-left:0; border-left:0; } .rl-grid > div:nth-child(2){ border-top:1px solid var(--rule); } .rl-media{ padding:10px; } }
+
+
+/* ============================================================
+   Type, unslopped. Two families: Instrument Serif for headings,
+   Archivo for everything else. Weights 400 and 500 only. Upright.
+   One scale; tight tracking only on large display sizes.
+   ============================================================ */
+:root{
+  --t-display: clamp(52px, 7.6vw, 112px);   /* homepage and About greeting */
+  --t-h1:      clamp(42px, 5.2vw, 72px);    /* case study titles */
+  --t-h2:      clamp(30px, 3vw, 42px);      /* section headings */
+  --t-h3:      clamp(24px, 2.2vw, 30px);    /* card and phase titles */
+  --t-lead:    clamp(18px, 1.5vw, 21px);
+  --t-body:    17px;
+  --t-ui:      15px;
+  --t-meta:    13px;
+  --mono: var(--sans);
+}
+*, *::before, *::after{ font-synthesis:none; }
+em, i:not(.cs-pin):not(.ar){ font-style:normal; }
+b, strong{ font-weight:500; }
+
+/* display */
+.hello h1, .ab2 h1{ font-size:var(--t-display); line-height:1; letter-spacing:-.025em; }
+.cs-hero h1, .rl-hero h1{ font-size:var(--t-h1); line-height:1.04; letter-spacing:-.02em; }
+.foot-h{ font-size:var(--t-h1); line-height:1.04; letter-spacing:-.02em; }
+/* headings */
+.sec-c h2, .ab2-h, .cs-sec > header h2, .rl-feat h2, .demo-notes h2{ font-size:var(--t-h2); line-height:1.1; letter-spacing:-.01em; }
+.work-title, .case h3, .rl-results h3, .rl-phase h3, .rl-moment h3, .cs-answer h3, .persona-id b, .rl-more b, .ab2-txt .lede{ font-size:var(--t-h3); line-height:1.15; letter-spacing:-.005em; }
+.cs-hmw p, .persona-main q, .cs-quote p{ font-size:var(--t-h3); line-height:1.2; letter-spacing:-.005em; }
+.rl-metrics b, .cs-res .n, .cs-stat .n, .cs-nums b{ font-size:clamp(34px,3.2vw,44px); line-height:1; letter-spacing:-.01em; }
+.cs-res .n s, .cs-stat .n s{ font-size:.6em; }
+.foot .mail{ font-size:clamp(26px,2.8vw,38px); letter-spacing:-.005em; }
+/* lead and body */
+.intro, .rl-intro, .cs-lede{ font-size:var(--t-lead); line-height:1.55; }
+.rl-feat > p, .rl-results > p, .rl-phase > p, .rl-moment p:not(.rl-label), .cs-prose, .cs-say, .ab2-txt p, .persona-main > p, .work-one, .case p{ font-size:var(--t-body); line-height:1.6; }
+.cs-say{ font-family:var(--sans); letter-spacing:0; }
+/* interface text */
+.top nav a, .pill, .intro-2, .tl b, .chips2 li, .rl-grid b, .cs-facts b, .persona-cols ul, .dock-sec a{ font-size:var(--t-ui); }
+.tl b{ font-size:17px; }
+/* meta: small, sentence case, never tracked */
+.rl-label, .rl-row span + span, .rl-grid span, .rl-metrics span, .rl-metrics small, .rl-note, .cs-facts span, .cs-eyebrow, .case-k, .tl .when, .tl .role, .work-tags span, .rl-tag, .ab2-facts dt, .persona-cols h4, .cs-how, .cs-sim, .shot figcaption, .cs-fig figcaption, .foot .row, .foot .say, .sec-c p, .me-t small{ letter-spacing:0; text-transform:none; }
+.rl-label, .rl-metrics span, .rl-grid span, .cs-facts span, .cs-eyebrow, .ab2-facts dt, .persona-cols h4, .rl-note, .cs-how{ font-size:var(--t-meta); }
+.work-tags span, .rl-tag{ font-size:12px; }
+.rl-row{ font-size:14px; }
+/* small labels inside seals and pins stay in the interface face */
+.cs-pin, .cs-sec > header i, .cs-thread a i, .case-k b, .proj .f b{ font-family:var(--sans); font-weight:500; letter-spacing:0; }
+.cs-thread a b, .persona-id b{ font-weight:400; }
+button, input, select, textarea{ font-family:inherit; }
+.intro{ text-wrap:balance; max-width:44ch; }
