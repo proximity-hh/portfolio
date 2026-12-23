@@ -989,3 +989,11 @@ html[data-theme="night"] .lc.lit .lit-body{ opacity:1; }
 .lc svg{ width:12px; height:18px; }
 .lc-glow{ left:6px; top:8px; width:34px; height:34px; margin:-17px 0 0 -17px; }
 .lc-dot, .lc-lan, .lc-glow{ transition-duration:160ms; }
+
+/* the lantern is the pointer: the string's tip is the click point */
+.lc-dot{ display:none; }
+.lc-arm::before{ content:""; position:absolute; left:-.6px; top:0; width:1.2px; height:4px; border-radius:1px; background:var(--ink); }
+.lc-lan, .lc.lit .lc-lan{ left:-7px; top:4px; width:14px; height:21px; transform:none; }
+.lc svg{ width:14px; height:21px; filter:drop-shadow(0 1px 1.5px rgba(28,20,17,.3)); }
+.lc-glow{ left:7px; top:9px; width:40px; height:40px; margin:-20px 0 0 -20px; }
+.lc.press .lc-lan{ transform:scale(.88); transform-origin:7px 0; }

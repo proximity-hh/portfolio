@@ -84,13 +84,13 @@
   });
 })();
 
-/* Lantern cursor: a small dot marks the exact click point, with a tiny lantern tucked beside it.
-   Nothing lags or swings. Over anything clickable the dot opens into a ring and the lantern lights. */
+/* Lantern cursor: the lantern is the pointer. The click point is the tip of its string, so it lands
+   exactly where you aim. Nothing lags or swings. Over anything clickable the lantern lights. */
 (function(){
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var el = document.createElement('div'); el.className = 'lc'; el.setAttribute('aria-hidden','true');
-  el.innerHTML = '<i class="lc-dot"></i><div class="lc-arm"><div class="lc-lan"><i class="lc-glow"></i>'
+  el.innerHTML = '<div class="lc-arm"><div class="lc-lan"><i class="lc-glow"></i>'
    + '<svg viewBox="0 0 16 24"><defs>'
    + '<radialGradient id="lcOff" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#EFA77A"/><stop offset="1" stop-color="#B8432A"/></radialGradient>'
    + '<radialGradient id="lcOn" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#FFF6E0"/><stop offset=".45" stop-color="#FBC274"/><stop offset="1" stop-color="#E0592C"/></radialGradient></defs>'
