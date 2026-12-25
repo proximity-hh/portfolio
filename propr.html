@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Propr — Howard Huang</title>
-<meta name="description" content="Propr: a live sports analytics product I designed and built. Real components, rebuilt as live demos.">
+<meta name="description" content="Propr: a live sports analytics product I designed and built. Screen recordings of the live product.">
 <meta name="theme-color" content="#F7F2E8">
 <script>try{var t=localStorage.getItem('theme');if(t==='night')document.documentElement.setAttribute('data-theme','night')}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Howard Huang">
 <meta property="og:title" content="Propr — Howard Huang">
-<meta property="og:description" content="Propr: a live sports analytics product I designed and built. Real components, rebuilt as live demos.">
+<meta property="og:description" content="Propr: a live sports analytics product I designed and built. Screen recordings of the live product.">
 <meta property="og:url" content="https://hhuang.ca/propr.html">
 <meta property="og:image" content="https://hhuang.ca/assets/ui/og-paper.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/ui/hh-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/ui/hh-180.png">
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/propr-demos.css">
 <link rel="stylesheet" href="assets/case.css">
 <link rel="stylesheet" href="assets/paper.css">
 </head>
@@ -49,68 +48,27 @@
     <div class="rl-media tint-propr rl-media-hero"><video class="rl-vid" src="assets/work/propr-board.mp4" poster="assets/work/propr-board.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Screen recording: the Propr board, opening a prop and returning"></video></div>
   </section>
 
-  <div class="rl-row"><span>Solution</span><span>6 features</span></div>
+  <div class="rl-row"><span>Solution</span><span>4 features</span></div>
 
     <section class="rl-cell rl-feat">
       <h2>Two views, one board</h2>
-      <p>Analytical is a workstation with filters, news and a detail panel around the board. Basic is one column with the last 10 games drawn out, for a quick read.</p>
-      <div class="rl-media tint-propr"><div class="pr"><div class="stage">
-          <div class="stage-bar"><div class="seg" id="board-view" role="group" aria-label="Board view"><button type="button" class="seg-btn" data-v="full">Analytical</button><button type="button" class="seg-btn" data-v="basic">Basic</button></div>
-            <span class="acts"><button type="button" class="ctl" id="board-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button></span></div>
-          <div class="stage-body" id="demo-board"></div>
-        </div></div></div>
+      <p>Analytical keeps the filters, the news strip and a detail panel around the board. Basic drops them for one wide table with the last 10 games drawn on every row. Light or dark comes from the same menu.</p>
+      <div class="rl-media tint-propr"><video class="rl-vid" src="assets/work/propr-views.mp4" poster="assets/work/propr-views.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Screen recording: switching to light mode, then from the Analytical view to Basic"></video></div>
     </section>
     <section class="rl-cell rl-feat">
       <h2>The reason behind every pick</h2>
       <p>Open a prop and the case is laid out: the last 5, 10 or 20 games against the line, why the projection lands where it does, the matchup grade and how the line has moved.</p>
       <div class="rl-media tint-propr"><video class="rl-vid" src="assets/work/propr-reason.mp4" poster="assets/work/propr-reason.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Screen recording: a player page, switching the game range, then the matchup and line history"></video></div>
     </section>
-
-    <section class="rl-cell rl-feat">
-      <h2>News that can't wait for a refresh</h2>
-      <p>Lineup alerts arrive ranked by impact, ruled out first, with three on screen at most. Each one links straight to the props it changes.</p>
-      <div class="rl-media tint-propr"><div class="pr"><div class="stage">
-          <div class="stage-bar" id="alerts-bar"><span class="lbl">Incoming news</span>
-            <span class="acts">
-              <button type="button" class="ctl" data-news="removed">Ruled out</button>
-              <button type="button" class="ctl" data-news="status">Status</button>
-              <button type="button" class="ctl" data-news="confirmed">Confirmed</button>
-              <button type="button" class="ctl" data-news="burst">Five at once</button>
-              <button type="button" class="ctl" data-news="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg> Sound off</button>
-            </span></div>
-          <div class="stage-body" id="demo-alerts"></div>
-        </div></div></div>
-    </section>
-
     <section class="rl-cell rl-feat">
       <h2>Move the line, the pick re-prices</h2>
-      <p>Step the line and the hit bars, the hit rate and the value follow, game by game. Off a posted line, the odds become a labelled fair price.</p>
+      <p>Step the line and the hit bars, the hit rate and the value follow, game by game.</p>
       <div class="rl-media tint-propr"><video class="rl-vid" src="assets/work/propr-line.mp4" poster="assets/work/propr-line.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Screen recording: stepping the rebounds line and the hit bars re-colouring"></video></div>
     </section>
-
     <section class="rl-cell rl-feat">
-      <h2>Tonight's slate on a slow belt</h2>
-      <p>When there are too many games to fit, the bar scrolls itself. Picking a game filters the board to it.</p>
-      <div class="rl-media tint-propr"><div class="pr"><div class="stage">
-          <div class="stage-bar"><span class="lbl">Tonight's slate</span><span class="acts"><button type="button" class="ctl" id="games-static" aria-pressed="false">Static</button></span></div>
-          <div class="stage-body" id="demo-games"></div>
-        </div></div></div>
-    </section>
-
-    <section class="rl-cell rl-feat">
-      <h2>Invite-only, without the friction</h2>
-      <p>Password or Google, then a code by email every time, and an access code on the first sign-in only. The code field submits itself at six digits.</p>
-      <div class="rl-media tint-propr"><div class="pr"><div class="stage">
-          <div class="stage-bar"><ol class="flow-steps" id="signup-steps">
-              <li data-s="signin"><i></i>Sign in</li><li data-s="code"><i></i>Email code</li><li data-s="access"><i></i>Access code</li><li data-s="terms"><i></i>Terms</li><li data-s="done"><i></i>In</li></ol>
-            <span class="acts"><button type="button" class="ctl" id="signup-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Start over</button></span></div>
-          <div class="stage-body" id="demo-signup">
-            <div class="signup">
-              <div class="auth" aria-live="polite"></div>
-              <div class="inbox"><header><b>Inbox</b><span class="count">0</span></header><div class="mail-list"></div></div>
-            </div>
-          </div>
-        </div></div></div>
+      <h2>Every book on one tab</h2>
+      <p>Odds and lines shows how far the line has moved since it opened, an alt-line ladder with the last 10 and the value at each line, and every book&rsquo;s price side by side.</p>
+      <div class="rl-media tint-propr"><video class="rl-vid" src="assets/work/propr-odds.mp4" poster="assets/work/propr-odds.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Screen recording: the Odds and lines tab with the alt-line ladder and odds by book"></video></div>
     </section>
 
   <section class="rl-cell rl-moment">
@@ -184,8 +142,6 @@
   <div class="row"><span>&copy; 2026 Howard Huang</span>
     <nav aria-label="Elsewhere"><a href="index.html#work">Work</a><a href="about.html">About</a><a href="https://www.linkedin.com/in/howard-huang0620/" target="_blank" rel="noopener">LinkedIn</a></nav></div>
 </div></footer>
-<script src="assets/propr-demos.js"></script>
-<script src="assets/propr-auto.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>
