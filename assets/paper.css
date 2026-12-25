@@ -1008,3 +1008,22 @@ html[data-theme="night"] .lc.lit .lit-body{ opacity:1; }
 .rl-shot img{ display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top; border-radius:10px; pointer-events:none;
   box-shadow:0 30px 70px -36px rgba(28,20,17,.45), 0 0 0 1px rgba(28,20,17,.08); }
 .rl-shot figcaption{ margin-top:14px; font-size:var(--t-meta); line-height:1.5; color:var(--ink-3); }
+
+/* interface details: close-ups of individual elements, each with what it is and why */
+.rl-ui{ display:grid; gap:clamp(40px,6vh,64px); margin:clamp(24px,4vh,40px) 0 clamp(40px,6vh,64px); }
+.rl-detail h3{ margin:0; font-family:var(--serif); font-weight:400; font-size:var(--t-h3); line-height:1.15; letter-spacing:-.005em; }
+.rl-detail p{ margin:12px 0 0; max-width:60ch; font-size:var(--t-body); line-height:1.6; color:var(--ink-2); }
+.rl-ui-shot{ margin:20px 0 0; padding:clamp(16px,2.6vw,32px); border-radius:16px; background:#0E0D0C; display:flex; justify-content:center; align-items:center; }
+.rl-ui-shot img{ display:block; max-width:100%; height:auto; border-radius:8px; pointer-events:none; }
+.rl-detail-split, .rl-detail-small{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:center; }
+.rl-detail-split .rl-ui-shot, .rl-detail-small .rl-ui-shot{ margin:0; }
+.rl-detail-split .rl-ui-shot img{ max-height:520px; width:auto; }
+.rl-detail-small .rl-ui-shot img{ width:100%; max-width:380px; }
+@media (max-width:760px){
+  .rl-detail-split, .rl-detail-small{ grid-template-columns:1fr; }
+  .rl-detail-split .rl-ui-shot, .rl-detail-small .rl-ui-shot{ margin-top:20px; }
+  .rl-detail-split .rl-ui-shot img{ max-height:440px; }
+}
+.rl-ui-stack{ flex-direction:column; gap:12px; }
+.rl-ui-stack img{ width:auto; max-width:100%; }
+.rl-detail-split .rl-ui-shot img{ max-height:860px; }
