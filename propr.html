@@ -44,7 +44,7 @@
     <a class="cs-back" href="index.html#work">&larr; All work</a>
     <p class="rl-label">Case study</p>
     <h1>Propr: only the props worth a look</h1>
-    <p class="rl-intro">Sportsbooks list hundreds of player props a game, and checking one meant three other tabs. I designed and built Propr, a sports projection model with a board that hides every prop below the bar and shows the reason for the ones that clear it. It's live at <a href="https://propr.win" target="_blank" rel="noopener">propr.win</a>.</p>
+    <p class="rl-intro">Sportsbooks list hundreds of player props a game, and judging one meant checking three other tabs. There was no single place that said which props were worth a look, and why. I designed and built Propr, a sports projection model whose board hides every prop below the bar and shows the reason for the ones that clear it. It&rsquo;s now in an invite-only beta at <a href="https://propr.win" target="_blank" rel="noopener">propr.win</a>.</p>
     <div class="rl-media tint-propr rl-media-hero"><video class="rl-vid" src="assets/work/propr-skeleton.mp4" poster="assets/work/propr-skeleton.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Screen recording: switching the board from NBA to NFL, with a skeleton holding the layout while it loads"></video></div>
   </section>
 
@@ -68,10 +68,12 @@
 
   <section class="rl-cell rl-moment">
     <p class="rl-label">Most memorable moment</p>
-    <h3>The alerts only made sense with real news</h3>
-    <p>In the mock, lineup news arrived one item at a time, and a simple list worked. On a live slate, updates landed in bursts and the list buried the one that mattered.</p>
-    <p>Ranking by impact, with ruled-out players first and three alerts on screen at most, came from watching real news arrive, not from the mock.</p>
-    <p><b>Design against live data as early as you can.</b></p>
+    <h3>How a burst of real news broke my alert list</h3>
+    <p>In the mock, lineup news arrived one item at a time, and a simple list handled it.</p>
+    <p>On the first live slate, updates landed in bursts in the minutes before tip-off.</p>
+    <p>The update that mattered got buried under routine confirmations.</p>
+    <p>I re-ranked alerts by impact: ruled-out players first, three on screen at most, each one linking to the props it moves.</p>
+    <p><b>Fixing the list solved one slate. Designing against live data from the start changed how I build every feature.</b></p>
   </section>
 
   <div class="rl-row"><span>My role</span></div>
@@ -95,24 +97,35 @@
     <p class="rl-note">40 invited testers. PostHog for activation and retention, Propr's Recap for hit rates.</p>
   </section>
 
-  <div class="rl-row"><span>Design process</span><span>3 phases</span></div>
+  <div class="rl-row"><span>Design process</span><span>4 phases</span></div>
+  <p class="rl-mission">Cut the noise first, then earn trust by putting the reason beside every number.</p>
   <section class="rl-cell rl-phase">
     <span class="rl-tag">Competitive audit</span>
     <h3>Benchmark first. Cut second.</h3>
-    <p>Linemate shows every trend with no filter, sportsbooks are fast but never say &ldquo;skip this one&rdquo;, and late news moves a line before you notice. The gap wasn't more data. It was cutting the noise, and flagging the moment news changes a pick.</p>
+    <p>I started with the tools bettors already use. Linemate shows every trend with no filter, and sportsbooks are fast but never say &ldquo;skip this one.&rdquo; Late news moves a line before most people notice. The gap wasn&rsquo;t more data; it was cutting the noise and flagging the moment news changes a pick. That became the brief: a board that hides most props by default.</p>
     <p class="rl-learn">I learned to design what the board hides, not only what it shows.</p>
+    
   </section>
   <section class="rl-cell rl-phase">
     <span class="rl-tag">Information design</span>
     <h3>Put the reason on the row.</h3>
-    <p>Every pick carries its projection curve, the line and odds, the last 5 and 10 games, head-to-head and a matchup grade on one row, so a prop can be judged without opening it.</p>
+    <p>A pick and a number alone asked people to trust the model blind. I moved the evidence onto the row itself: the projection curve, the line and odds, the last 5 and 10 games, head-to-head and a matchup grade. The side panel answers the next question, and the player card holds the rest, one tab per question. Most props can now be judged without opening them.</p>
     <p class="rl-learn">I learned that a number earns trust when its reason sits right beside it.</p>
+    <figure class="rl-shot rl-media tint-propr"><img src="assets/work/propr-rows.jpg" alt="The Propr board: each row shows its projection curve, odds, hit rates, head-to-head and matchup grade" loading="lazy" width="1600" height="900"><figcaption>Every row carries its own evidence: projection curve, hit rates, head-to-head and matchup grade.</figcaption></figure>
+  </section>
+  <section class="rl-cell rl-phase">
+    <span class="rl-tag">Interaction design</span>
+    <h3>Hold the layout. Fill it in.</h3>
+    <p>Switching leagues takes a moment while odds load, and a blank screen or a jumping layout reads as broken. I built a loading state that keeps every panel in place, with skeleton rows where the props will appear, so the page holds its shape and the data simply arrives. The wait isn&rsquo;t shorter, but it no longer feels like an error.</p>
+    <p class="rl-learn">I learned that a loading state is part of the layout, not a placeholder for it.</p>
+    <figure class="rl-shot rl-media tint-propr"><img src="assets/work/propr-skeleton-still.jpg" alt="The NFL board loading, with skeleton rows where the props will appear" loading="lazy" width="1600" height="900"><figcaption>The NFL board loading: filters, board and side panel hold their places while skeleton rows wait for the props.</figcaption></figure>
   </section>
   <section class="rl-cell rl-phase">
     <span class="rl-tag">Iteration</span>
     <h3>Ship small. Watch. Tighten.</h3>
-    <p>Too many favourites on the board led to v0.0.12, which tightened Trends picks with a &minus;280 odds cap. Testers wanted a quick read, so the Basic view followed. Invites spreading beyond the group led to an access code and a two-step email code.</p>
+    <p>I shipped Propr to a small invite group and changed it in small versions. Too many heavy favourites on the board led to v0.0.12, which capped Trends picks at &minus;280 odds. Testers wanted a quicker read, so the Basic view followed. Invites spreading beyond the group led to an access code and a two-step email code.</p>
     <p class="rl-learn">I learned to version design decisions the way I version code.</p>
+    <figure class="rl-shot rl-media tint-propr"><img src="assets/work/propr-basic.jpg" alt="The Basic view: one wide table with the last 10 games drawn on every row" loading="lazy" width="1600" height="900"><figcaption>The Basic view, added after testers asked for a quicker read: one wide table, the last 10 games drawn on every row.</figcaption></figure>
   </section>
 
   <div class="rl-row"><span>Explore more work</span></div>
