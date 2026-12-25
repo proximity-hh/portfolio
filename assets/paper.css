@@ -999,5 +999,5 @@ html[data-theme="night"] .lc.lit .lit-body{ opacity:1; }
 .lc.press .lc-lan{ transform:scale(.88); transform-origin:7px 0; }
 
 /* real screen recordings in the Propr case study, framed like the demos */
-.rl-vid{ display:block; width:100%; height:auto; aspect-ratio:1600/798; border-radius:10px; background:#0E0D0C; pointer-events:none;
+.rl-vid{ display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:10px; background:#0E0D0C; pointer-events:none;
   box-shadow:0 30px 70px -36px rgba(28,20,17,.45), 0 0 0 1px rgba(28,20,17,.08); }
