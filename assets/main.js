@@ -176,7 +176,7 @@
 
 /* Work previews play only while on screen, and not at all for reduced motion */
 (function(){
-  var vids = [].slice.call(document.querySelectorAll('.work-media video'));
+  var vids = [].slice.call(document.querySelectorAll('.work-media video, video.rl-vid'));
   if (!vids.length) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches){ vids.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); }); return; }
   if (!('IntersectionObserver' in window)) return;
