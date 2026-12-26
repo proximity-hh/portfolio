@@ -120,7 +120,7 @@
   var panels = items.map(function(it, i){
     var o = { t:'panel', i:i, z:Z0 + i * D, it:it, w:it.ar >= 2.2 ? 2.2 : 1.9 };
     o.h = o.w / it.ar;
-    if (it.vid){ var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.src = it.vid; v.poster = it.img; o.vid = v;
+    if (it.vid){ var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = it.vid; v.poster = it.img; o.vid = v;
       // the sign repaints as soon as the video has a frame to show
       v.addEventListener('loadeddata', function(){ dirty = true; if (typeof wake === 'function') wake(); }); v.addEventListener('seeked', function(){ dirty = true; if (typeof wake === 'function') wake(); }); }
     var im = new Image(); im.decoding = 'async'; im.src = it.img; im.onload = function(){ dirty = true; if (typeof wake === 'function') wake(); }; o.img = im;
@@ -506,8 +506,12 @@
       // little dots for which screen is showing
       for (var sd = 0; sd < o.slides.length; sd++){ cx.fillStyle = sd === k ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.4)'; cx.beginPath(); cx.arc(x + w / 2 + (sd - (o.slides.length - 1) / 2) * Math.max(8, w * .02), y + h - Math.max(8, h * .04), Math.max(2, w * .004), 0, 7); cx.fill(); }
     }
-    else if (src){ try { cx.drawImage(src, x, y, w, h); } catch(e){ if (o.img.complete && o.img.naturalWidth) cx.drawImage(o.img, x, y, w, h); } }
-    else { cx.fillStyle = C.shop; cx.fillRect(x, y, w, h); }
+    else {
+      // the still always goes down first, so a sign is never empty even if a video frame draws nothing
+      if (o.img.complete && o.img.naturalWidth) cx.drawImage(o.img, x, y, w, h);
+      else { cx.fillStyle = C.lit ? '#2A1E18' : '#E6DED2'; cx.fillRect(x, y, w, h); }
+      if (src && src !== o.img){ try { cx.drawImage(src, x, y, w, h); } catch(e){} }
+    }
     if (C.lit){ [x + w * .06, x + w * .94].forEach(function(lx){ var lg2 = cx.createRadialGradient(lx, y, 0, lx, y, w * .22); lg2.addColorStop(0, 'rgba(255,190,110,.28)'); lg2.addColorStop(1, 'rgba(255,190,110,0)'); cx.fillStyle = lg2; cx.fillRect(lx - w * .22, y, w * .44, w * .22); }); }
     cx.globalAlpha = 1;
     if (!mediaOnly) lantern({ X:-o.w / 2 + .06, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i }, d);
