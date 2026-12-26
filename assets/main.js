@@ -349,3 +349,18 @@
   collect();
   window.hhSwingCollect = collect;
 })();
+
+/* Sections fade in as you scroll to them: case-study blocks, work rows, About sections */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var sel = '.rl-row, .rl-cell:not(.rl-hero), .rl-detail, .rl-more > a, .work-row, .sec-c, .playlink, .ab2-row > *, .ab2-tools, .cs-sec, .foot-cta';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  if (!els.length) return;
+  document.documentElement.classList.add('rv');
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -8% 0px', threshold:.08 });
+  els.forEach(function(el){
+    el.classList.add('rv-item');
+    // anything already on screen shows straight away
+    var r = el.getBoundingClientRect(); if (r.top < innerHeight * .92) el.classList.add('in'); else io.observe(el);
+  });
+})();
