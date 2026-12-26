@@ -4,18 +4,38 @@
    The street is night in both themes; the panel follows the theme.
    ============================================================ */
 .play{ padding:0; }
-.sky{ position:relative; isolation:isolate; overflow:hidden; height:max(720px, calc(100svh - 60px)); color:#F4EAD8;
+.sky{ position:relative; isolation:isolate; overflow:hidden; height:max(720px, calc(100svh - 60px));
+  /* day: dusk over Jiufen on rice paper */
+  --sk-text:#1C1411; --sk-text-2:#56483F; --sk-text-3:#86776B; --sk-shadow:rgba(247,242,232,.9);
+  --sk-scrim:rgba(247,242,232,.88); --sk-scrim-2:rgba(247,242,232,.6); --sk-cloud:rgba(222,190,168,.45); --sk-hill:#DCC6AE;
+  --jw:#6E4C3B; --jw2:#8C6C58; --je:#3A2620; --jt:#9A6A52; --jb:#4E3428; --ji:#3A2620; --jr:#5A3B2E; --js:rgba(28,20,17,.45); --jst:#3A2620; --jsl:#5A3B2E;
+  color:var(--sk-text);
+  background:
+    radial-gradient(60% 45% at 50% 100%, rgba(242,150,74,.32), transparent 70%),
+    linear-gradient(#F7F2E8 0%, #F4E8D6 40%, #EDD5BA 74%, #E4BE9C 100%); }
+html[data-theme="night"] .sky{
+  --sk-text:#F4EAD8; --sk-text-2:#D2C6D4; --sk-text-3:#9C8FA8; --sk-shadow:rgba(12,10,21,.85);
+  --sk-scrim:rgba(12,10,21,.86); --sk-scrim-2:rgba(12,10,21,.6); --sk-cloud:rgba(108,78,150,.30); --sk-hill:#1B1428;
+  --jw:#21161F; --jw2:#2A1E2C; --je:#0F0910; --jt:#3A2530; --jb:#1A1119; --ji:#150E16; --jr:#3A2530; --js:rgba(244,234,216,.35); --jst:#120C14; --jsl:#2A1E2C;
   background:
     radial-gradient(60% 45% at 50% 100%, rgba(242,150,74,.28), transparent 70%),
     linear-gradient(#0C0A15 0%, #1A1430 38%, #2E2145 72%, #3B2A4A 100%); }
+.jw{ fill:var(--jw); } .jw2{ fill:var(--jw2); } .je{ fill:var(--je); } .jt{ stroke:var(--jt); } .jb{ fill:var(--jb); } .ji{ stroke:var(--ji); } .jr{ stroke:var(--jr); }
+.js{ stroke:var(--js); } .jst{ fill:var(--jst); } .jsl{ stroke:var(--jsl); }
+.sky-hill path{ fill:var(--sk-hill); }
 .sky-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; }
-.cl{ position:absolute; border-radius:50%; background:rgba(108,78,150,.30); filter:blur(36px); }
-.c1{ left:-8%; top:6%; width:46%; height:22%; } .c2{ right:-6%; top:12%; width:40%; height:18%; background:rgba(84,62,128,.34); }
-.c3{ left:28%; top:30%; width:44%; height:14%; background:rgba(120,86,150,.22); } .c4{ right:10%; top:-6%; width:30%; height:16%; background:rgba(70,52,110,.4); }
+.cl{ position:absolute; border-radius:50%; background:var(--sk-cloud); filter:blur(36px); }
+.c1{ left:-8%; top:6%; width:46%; height:22%; } .c2{ right:-6%; top:12%; width:40%; height:18%; }
+.c3{ left:28%; top:30%; width:44%; height:14%; opacity:.8; } .c4{ right:10%; top:-6%; width:30%; height:16%; }
 .sky-hill{ position:absolute; left:0; right:0; bottom:18%; width:100%; height:34%; z-index:1; pointer-events:none; }
 .sky-far, .sky-fly{ position:absolute; inset:0; }
 .sky-far{ z-index:2; pointer-events:none; }
-.sky-fly{ z-index:3; -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 8%); mask-image:linear-gradient(to bottom, transparent 0, #000 8%); }
+.sky-fly{ z-index:3;
+  /* lanterns fade at the top edge and thin out to mist where the heading sits */
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 8%), radial-gradient(46% 50% at 14% 20%, transparent 58%, #000 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom, transparent 0, #000 8%), radial-gradient(46% 50% at 14% 20%, transparent 58%, #000 100%);
+  mask-composite:intersect; }
 .sky-street{ position:absolute; inset:0; pointer-events:none; }
 .jf-l, .jf-r, .jf-steps{ z-index:4; }
 .jf-x{ z-index:2; }
@@ -26,12 +46,12 @@
 .sky-copy{ position:relative; z-index:6; padding-top:clamp(32px,6vh,72px); pointer-events:none; }
 /* a pool of night behind the heading, so the collage can pass under it */
 .sky-copy::before{ content:""; position:absolute; left:-10%; top:-20%; width:min(980px,110%); height:150%; z-index:-1;
-  background:radial-gradient(closest-side, rgba(12,10,21,.86), rgba(12,10,21,.6) 55%, rgba(12,10,21,0)); }
+  background:radial-gradient(closest-side, var(--sk-scrim), var(--sk-scrim-2) 55%, transparent); }
 .sl.held{ z-index:30 !important; }
 .sky-copy > *{ max-width:34rem; }
-.al-label{ margin:0 0 12px; font-size:var(--t-meta); color:#9C8FA8; }
-.sky-copy h1{ margin:0; max-width:15ch; font-family:var(--serif); font-weight:400; font-size:clamp(44px,4.6vw,68px); line-height:1.04; letter-spacing:-.01em; text-shadow:0 2px 24px rgba(12,10,21,.6); }
-.al-intro{ margin:16px 0 0; max-width:40ch; font-size:var(--t-lead, 19px); line-height:1.55; color:#D2C6D4; text-shadow:0 1px 16px rgba(12,10,21,.8); }
+.al-label{ margin:0 0 12px; font-size:var(--t-meta); color:var(--sk-text-3); }
+.sky-copy h1{ margin:0; max-width:15ch; font-family:var(--serif); font-weight:400; font-size:clamp(44px,4.6vw,68px); line-height:1.04; letter-spacing:-.01em; text-shadow:0 2px 24px var(--sk-shadow); }
+.al-intro{ margin:16px 0 0; max-width:40ch; font-size:var(--t-lead, 19px); line-height:1.55; color:var(--sk-text-2); text-shadow:0 1px 16px var(--sk-shadow); }
 
 /* a decorative far lantern */
 .fl{ position:absolute; left:0; top:0; width:var(--s); height:calc(var(--s) * 1.25); will-change:transform; }
@@ -57,9 +77,9 @@
 .sl-base i{ position:absolute; top:0; width:1px; height:16px; background:rgba(255,200,150,.5); }
 .sl-base i:first-child{ left:0; transform-origin:top; transform:rotate(-24deg); } .sl-base i:last-child{ right:0; transform-origin:top; transform:rotate(24deg); }
 .sl-flame{ display:block; width:12px; height:18px; margin:0 auto; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:radial-gradient(circle at 50% 70%, #FFF4D6, #FFB347 55%, rgba(255,120,40,0) 75%); }
-.sl-tag{ display:flex; flex-direction:column; align-items:center; gap:2px; margin-top:8px; text-align:center; text-shadow:0 1px 12px rgba(12,10,21,.9); }
-.sl-tag b{ font-family:var(--serif); font-weight:400; font-size:24px; line-height:1.15; color:#F4EAD8; }
-.sl-tag small{ font-size:12px; color:#B8AABD; }
+.sl-tag{ display:flex; flex-direction:column; align-items:center; gap:2px; margin-top:8px; text-align:center; text-shadow:0 1px 12px var(--sk-shadow), 0 0 2px var(--sk-shadow); }
+.sl-tag b{ font-family:var(--serif); font-weight:400; font-size:24px; line-height:1.15; color:var(--sk-text); }
+.sl-tag small{ font-size:12px; color:var(--sk-text-2); }
 .sl:hover .sl-glow, .sl:focus-visible .sl-glow, .sl.held .sl-glow{ opacity:1; }
 .sl:hover .sl-paper, .sl:focus-visible .sl-paper, .sl.held .sl-paper{ box-shadow:0 0 0 2px rgba(255,210,150,.85), 0 0 40px 6px rgba(255,160,80,.5); }
 .sl:focus-visible{ outline:none; }
@@ -68,13 +88,13 @@
 .sl:hover .sl-inner, .sl:focus-visible .sl-inner, .sl.held .sl-inner{ transform:scale(1.03); }
 
 .al-list{ position:relative; z-index:6; margin:24px auto 0; max-width:var(--max); padding:0 var(--gut); list-style:none; display:grid; gap:8px; }
-.al-list span{ color:#9C8FA8; }
+.al-list span{ color:var(--sk-text-3); }
 
 @media (max-width:760px){
   .sky{ height:max(680px, calc(100svh - 60px)); }
   .jf{ height:46%; max-width:40%; }
   .jf-x{ top:56%; height:110px; }
-  .sky-fly{ -webkit-mask-image:linear-gradient(to bottom, transparent 10%, #000 24%); mask-image:linear-gradient(to bottom, transparent 10%, #000 24%); }
+  .sky-fly{ -webkit-mask-image:linear-gradient(to bottom, transparent 32%, #000 46%); mask-image:linear-gradient(to bottom, transparent 32%, #000 46%); -webkit-mask-composite:source-over; mask-composite:add; }
   .sky-copy h1{ font-size:clamp(38px,10vw,52px); }
   .al-intro{ font-size:16px; }
   .sl-tag b{ font-size:17px; } .sl-tag small{ font-size:11px; }
@@ -122,3 +142,39 @@
   @keyframes lp-out{ to{ transform:translateY(40px); opacity:0; } }
 }
 @media (prefers-reduced-motion: reduce){ .lp[open], .lp.closing, .lp[open]::backdrop, .lp-body.swap{ animation:none; } }
+
+/* ============================================================
+   The stairway: Shuqi Road from the top step. Day is overcast and
+   blue-grey with unlit red lanterns; night is dusk blue with warm
+   shopfronts and glowing lanterns. Same drawing, two palettes.
+   ============================================================ */
+.sky{ background:#E9E6E0; }
+html[data-theme="night"] .sky{ background:#141A30; }
+.sky-scene{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+.stairs{ position:absolute; inset:0; width:100%; height:100%; }
+.sky{
+  --s-sky:#ECEAE5; --s-glow:rgba(255,255,255,.0); --s-hill:#B9BEC2; --s-hill2:#CDD1D3; --s-sea:#C9D3D8; --s-sea-l:rgba(255,255,255,.6); --s-far:#9AA6AD;
+  --s-step:#B3ADA4; --s-riser:#A29B91; --s-stepl:#8C857B; --s-path:rgba(255,255,255,.08);
+  --s-front:#8E9CA4; --s-wall:#B4C0C6; --s-roof:#5F7784; --s-win:#D8DEE0; --s-dim:#9AA8AF; --s-shop:#CDBDA4; --s-awn:#6E8794; --s-sign:#B3261E;
+  --s-lan:#D63A26; --s-cap:#3A2620; --s-rib:rgba(110,20,10,.4); --s-tas:#E9A23B; --s-str:rgba(28,20,17,.55); --s-wire:rgba(28,20,17,.5); --s-halo:0;
+}
+html[data-theme="night"] .sky{
+  --s-sky:#1A2140; --s-glow:rgba(242,150,90,.16); --s-hill:#1C2238; --s-hill2:#262D48; --s-sea:#2A3658; --s-sea-l:rgba(242,178,74,.35); --s-far:#2A2740;
+  --s-step:#3E2C24; --s-riser:#4A352A; --s-stepl:#2A1C17; --s-path:rgba(255,170,90,.10);
+  --s-front:#24170F; --s-wall:#33221A; --s-roof:#150E0C; --s-win:#F2A94A; --s-dim:#5A3B26; --s-shop:url(#shopg); --s-awn:#1E1410; --s-sign:#C2331F;
+  --s-lan:url(#slg); --s-cap:#6E1A13; --s-rib:rgba(158,36,24,.35); --s-tas:#F2B24A; --s-str:rgba(244,234,216,.4); --s-wire:rgba(244,234,216,.35); --s-halo:1;
+}
+.s-sky{ fill:var(--s-sky); } .s-glow{ fill:var(--s-glow); } .s-hill{ fill:var(--s-hill); } .s-hill2{ fill:var(--s-hill2); }
+.s-sea{ fill:var(--s-sea); } .s-sea-l{ stroke:var(--s-sea-l); fill:none; } .s-far{ fill:var(--s-far); }
+.s-step{ fill:var(--s-step); } .s-riser{ fill:var(--s-riser); } .s-stepl{ stroke:var(--s-stepl); } .s-path{ fill:var(--s-path); }
+.s-front{ fill:var(--s-front); } .s-wall{ fill:var(--s-wall); } .s-roof{ fill:var(--s-roof); } .s-win{ fill:var(--s-win); } .s-win.s-dim{ fill:var(--s-dim); }
+.s-shop{ fill:var(--s-shop); } .s-awn{ fill:var(--s-awn); } .s-sign{ fill:var(--s-sign); }
+.s-lan{ fill:var(--s-lan); } .s-cap{ fill:var(--s-cap); } .s-rib{ stroke:var(--s-rib); fill:none; } .s-tas{ stroke:var(--s-tas); stroke-linecap:round; }
+.s-str{ stroke:var(--s-str); } .s-wire{ stroke:var(--s-wire); } .s-halo{ fill:url(#shalo); opacity:var(--s-halo); }
+.sky{ --s-post:rgba(60,48,40,.35); --s-shelf:rgba(60,48,40,.3); --s-counter:#9C8C78; --s-lintel:#5F7784; --s-rail:#5F7784; --s-plant:#6F8C5A; --g1:#B3261E; --g2:#D9A441; --g3:#5E7F8C; --g4:#E6DED2; }
+html[data-theme="night"] .sky{ --s-post:rgba(40,20,10,.55); --s-shelf:rgba(90,40,15,.45); --s-counter:#5A321C; --s-lintel:#150E0C; --s-rail:#150E0C; --s-plant:#2F3A22; --g1:#C2331F; --g2:#FFE1A0; --g3:#7A4A2A; --g4:#F7D9A8; }
+.s-post{ stroke:var(--s-post); } .s-shelf{ stroke:var(--s-shelf); } .s-counter{ fill:var(--s-counter); } .s-lintel{ fill:var(--s-lintel); } .s-rail{ stroke:var(--s-rail); } .s-plant{ fill:var(--s-plant); }
+.s-good.g1{ fill:var(--g1); } .s-good.g2{ fill:var(--g2); } .s-good.g3{ fill:var(--g3); } .s-good.g4{ fill:var(--g4); }
+/* soften the street a little so the designs on the lanterns lead */
+.sky-scene::after{ content:""; position:absolute; inset:0; background:rgba(247,242,232,.32); }
+html[data-theme="night"] .sky-scene::after{ background:rgba(12,10,21,.28); }
