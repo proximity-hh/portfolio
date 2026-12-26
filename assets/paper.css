@@ -1333,3 +1333,4 @@ html[data-theme="night"] .cp{ background:rgba(19,17,27,.97); }
 .st-vc svg{ width:18px; height:18px; }
 .st-snd .i-on{ display:none; } .st-snd[aria-pressed="true"] .i-on{ display:block; } .st-snd[aria-pressed="true"] .i-off{ display:none; }
 .st-card video:fullscreen{ object-fit:contain; background:#000; }
+.st-card.st-tall{ inset:0 auto; left:50%; width:56.25%; height:100%; margin-left:-28.125%; }   /* 3:4 photos stand upright inside the 4:3 stack */

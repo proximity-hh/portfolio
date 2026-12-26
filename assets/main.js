@@ -367,7 +367,7 @@
       order.forEach(function(ci, k){
         var c = cards[ci], t = TILT[k % TILT.length];
         c.style.zIndex = cards.length - k;
-        c.style.transform = k === 0 ? 'none' : 'translate(' + (k * (innerWidth < 760 ? 5 : 12)) + '%,' + (-k * (cards[ci].classList.contains('st-wide') ? 24 : 10)) + '%) rotate(' + t + 'deg) scale(' + (1 - k * .04) + ')';
+        c.style.transform = k === 0 ? 'none' : 'translate(' + ((k % 2 ? 1 : -1) * (innerWidth < 760 ? 2 : 4) * Math.min(k, 2)) + '%,' + (-(cards[ci].classList.contains('st-wide') && k === 1 ? 18 : 3 + k * 3)) + '%) rotate(' + t + 'deg) scale(' + (1 - k * .04) + ')';
         c.style.opacity = k > 3 ? 0 : 1;
         c.classList.toggle('top', k === 0);
         c.setAttribute('aria-hidden', k === 0 ? 'false' : 'true');
