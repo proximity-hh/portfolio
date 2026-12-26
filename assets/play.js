@@ -4,7 +4,7 @@
   var sky = document.querySelector('.sky'); if (!sky) return;
   var fly = sky.querySelector('.sky-fly'), far = sky.querySelector('.sky-far');
   var items = [].slice.call(document.querySelectorAll('template[data-k]')).map(function(t){
-    return { k:t.dataset.k, ch:t.dataset.char, title:t.dataset.title, kind:t.dataset.kind, img:t.dataset.img, vid:t.dataset.vid, tpl:t };
+    return { k:t.dataset.k, ch:t.dataset.char, title:t.dataset.title, kind:t.dataset.kind, img:t.dataset.img, vid:t.dataset.vid, ar:parseFloat(t.dataset.ar) || 1.6, tpl:t };
   });
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var dlg = document.querySelector('.lp'), body = dlg.querySelector('.lp-body');
@@ -22,11 +22,11 @@
     var face = it.vid
       ? '<video src="' + it.vid + '" poster="' + it.img + '" muted loop playsinline preload="metadata" aria-hidden="true"></video>'
       : '<img src="' + it.img + '" alt="" loading="lazy" decoding="async">';
-    b.innerHTML = '<span class="sl-glow"></span><span class="sl-inner"><span class="sl-paper">' + face
-      + '<i class="sl-rib" style="left:33%"></i><i class="sl-rib" style="left:67%"></i></span><span class="sl-ring"></span><span class="sl-flame"></span></span>'
+    b.innerHTML = '<span class="sl-glow"></span><span class="sl-inner"><span class="sl-cap"></span><span class="sl-paper" style="--ar:' + it.ar + '">' + face
+      + '</span><span class="sl-base"><i></i><i></i></span><span class="sl-flame"></span></span>'
       + '<span class="sl-tag"><b>' + it.title + '</b><small>' + it.kind + '</small></span>';
     b.addEventListener('click', function(){ open(i); });
-    var L = { el:b, i:i, p:i / items.length, held:false, depth:DEPTH[i % DEPTH.length], vid:b.querySelector('video'), playing:false };
+    var L = { el:b, i:i, ar:it.ar, p:i / items.length, held:false, depth:DEPTH[i % DEPTH.length], vid:b.querySelector('video'), playing:false };
     function hold(on){ L.held = on; b.classList.toggle('held', on); }
     b.addEventListener('mouseenter', function(){ hold(true); });
     b.addEventListener('mouseleave', function(){ hold(false); });
@@ -49,12 +49,13 @@
   var W = 0, H = 0, mobile = false, last = performance.now(), visible = true;
   function size(){
     W = sky.clientWidth; H = sky.clientHeight; mobile = W < 760;
-    var base = mobile ? Math.min(150, W * .38) : Math.min(240, Math.max(170, W * .15));
-    lans.forEach(function(L){ L.w = base * L.depth; L.el.style.setProperty('--w', L.w.toFixed(0) + 'px'); L.el.style.zIndex = Math.round(L.depth * 10); });
+    // equal area for every design, so wide banners and squarer pages read the same size
+    var area = mobile ? Math.pow(Math.min(170, W * .44), 2) / 1.6 : Math.pow(Math.min(330, Math.max(240, W * .21)), 2) / 1.6;
+    lans.forEach(function(L){ L.w = Math.min(Math.sqrt(area * L.ar), mobile ? W * .7 : 440) * L.depth; L.el.style.setProperty('--w', L.w.toFixed(0) + 'px'); L.el.style.zIndex = Math.round(L.depth * 10); });
   }
   function place(L, t){
     var lane = (mobile ? LANES_M : LANES_D)[L.i % 8];
-    var h = L.w * 1.2 + 70;                     // paper + ring + tag
+    var h = L.w / L.ar + 90;                    // cap + paper + base + flame + tag
     var span = (H + h + 80) * 1.55;             // a loop is longer than the climb, so lanterns come in a calm stream
     var y = H + 40 - L.p * span;
     var x = lane * W - L.w / 2 + Math.sin(t * .00022 + L.i * 1.9) * (mobile ? 10 : 22);
