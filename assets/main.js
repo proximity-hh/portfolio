@@ -105,8 +105,11 @@
   document.documentElement.classList.add('lc-on');
   var x = -100, y = -100;
   var HOT = 'a, button, summary, label, select, [role="button"], [role="tab"], .proj, .case, .pill';
+  var queued = false;
+  function paint(){ queued = false; el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; }
   addEventListener('mousemove', function(e){
     x = e.clientX; y = e.clientY;
+    if (!queued){ queued = true; requestAnimationFrame(paint); }
     el.classList.add('show');
     var t = e.target.closest ? e.target.closest(HOT) : null;
     el.classList.toggle('lit', !!t);
@@ -123,11 +126,6 @@
       document.body.appendChild(s); setTimeout(function(n){ n.remove(); }.bind(null, s), 520);
     }
   });
-  function frame(){
-    el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
 })();
 
 /* Day / night in Jiufen: the new scene opens as a circle from the toggle */
@@ -291,7 +289,7 @@
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var items = [], running = false, last = null, lastT = 0;
-  function collect(){
+  function collect(){ cache = null;
     items = [].slice.call(document.querySelectorAll('svg .ln, [data-swing]')).filter(function(el){
       return el.tagName.toLowerCase() !== 'g' || el.style.getPropertyValue('--ox');
     }).map(function(el){
@@ -314,9 +312,14 @@
     var by = it.el.classList.contains('h2-lan') ? b.bottom - 30 : b.top + b.height / 2;
     return { px:px, py:py, bx:px, by:by, len:Math.max(24, by - py), r:Math.max(90, Math.min(260, Math.hypot(b.width, b.height) * .6)) };
   }
+  var cache = null;
+  addEventListener('scroll', function(){ cache = null; }, { passive:true });
+  addEventListener('resize', function(){ cache = null; });
+  function measure(){ cache = items.map(function(it){ return geo(it); }); }
   function push(x, y, vx){
-    items.forEach(function(it){
-      var g = geo(it); if (!g || g.by < -100 || g.py > innerHeight + 100) return;
+    if (!cache) measure();
+    items.forEach(function(it, i){
+      var g = cache[i]; if (!g || g.by < -100 || g.py > innerHeight + 100) return;
       var d = Math.hypot(x - g.bx, y - g.by); if (d > g.r) return;
       var k = 1 - d / g.r;
       it.v += vx * k * k * 260 * it.f * Math.min(1.6, 60 / g.len + .4);
@@ -342,8 +345,8 @@
     if (last && t - last.t < 120){ var vx = (e.clientX - last.x) / Math.max(8, t - last.t); push(e.clientX, e.clientY, Math.max(-3, Math.min(3, vx))); }
     last = { x:e.clientX, y:e.clientY, t:t };
   }, { passive:true });
-  // a nudge on scroll, so phones see it too
-  var sy = scrollY; addEventListener('scroll', function(){ var d = scrollY - sy; sy = scrollY;
+  // a nudge on scroll, for touch screens only (there's no pointer to swing them)
+  var sy = scrollY; if (matchMedia('(hover: none)').matches) addEventListener('scroll', function(){ var d = scrollY - sy; sy = scrollY;
     items.forEach(function(it, i){ it.v += Math.max(-30, Math.min(30, d)) * .12 * (it.f || 1) * (i % 2 ? 1 : -1); });
     if (!running){ running = true; lastT = performance.now(); requestAnimationFrame(step); } }, { passive:true });
   collect();

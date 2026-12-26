@@ -25,7 +25,7 @@ html[data-theme="night"] .dc-stage{ background:#141A30; }
 /* caption for the design you're standing under */
 .dc-cap{ position:absolute; left:50%; bottom:clamp(20px,4vh,40px); z-index:3; display:flex; align-items:center; gap:12px; padding:8px 8px 8px 20px; border-radius:999px;
   transform:translate(-50%, 8px); opacity:0; pointer-events:none; transition:opacity 260ms var(--pe), transform 260ms var(--pe);
-  background:rgba(247,242,232,.92); color:#1C1411; box-shadow:0 12px 32px -16px rgba(28,20,17,.5); backdrop-filter:blur(6px); white-space:nowrap; }
+  background:rgba(247,242,232,.92); color:#1C1411; box-shadow:0 12px 32px -16px rgba(28,20,17,.5); white-space:nowrap; }
 html[data-theme="night"] .dc-cap{ background:rgba(28,24,36,.9); color:#F4EAD8; }
 .dc-cap.on{ opacity:1; transform:translate(-50%,0); pointer-events:auto; }
 .dc-n{ font-size:var(--t-meta); color:#B3261E; font-variant-numeric:tabular-nums; }
@@ -58,7 +58,7 @@ html[data-theme="night"] .dc-prog a{ background:rgba(244,234,216,.15); box-shado
 /* the panel a lantern opens */
 .lp{ position:fixed; inset:0 0 0 auto; width:min(600px, 100vw); max-width:none; height:100dvh; max-height:none; margin:0; padding:0; border:0;
   background:var(--paper); color:var(--ink); box-shadow:-24px 0 64px -24px rgba(0,0,0,.6); overflow:hidden; }
-.lp::backdrop{ background:rgba(10,8,14,.55); backdrop-filter:blur(2px); }
+.lp::backdrop{ background:rgba(10,8,14,.6); }
 .lp[open]{ animation:lp-in 420ms var(--pe) both; }
 .lp[open]::backdrop{ animation:lp-fade 300ms var(--pe) both; }
 .lp.closing{ animation:lp-out 220ms var(--pe) both; }

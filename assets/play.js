@@ -4,6 +4,8 @@
 (function(){
   var sec = document.querySelector('.descent'); if (!sec) return;
   var stage = sec.querySelector('.dc-stage'), cv = sec.querySelector('.dc-canvas'), cx = cv.getContext('2d');
+  // the street is drawn into a buffer only when the camera moves; videos and slideshows just redraw the sign over it
+  var mainCx = cx, bg = document.createElement('canvas'), bgCx = bg.getContext('2d'), sceneOk = false, lastBox = null, lastRect = null;
   var copy = sec.querySelector('.dc-copy'), hint = sec.querySelector('.dc-hint');
   var cap = sec.querySelector('.dc-cap'), capN = cap.querySelector('.dc-n'), capT = cap.querySelector('.dc-t'), capK = cap.querySelector('.dc-k'), capBtn = cap.querySelector('.dc-open');
   var prog = sec.querySelector('.dc-prog');
@@ -43,7 +45,7 @@
     posters:[['#5A2A12','#F2B860'],['#16304F','#F0D060'],['#4A2060','#F4A8C8'],['#1A4030','#F0DA80']], neonBg:'#0E0C0A', neonTx:'#FFE04A', fluo:'#FFF6D8',
     moped:['#BDB8B0','#6E968E','#A02A20','#2A343C'], bike:'#0E1214', bench:'#8A5A2E', benchL:'#4A2E16', crate:'#6E4626', fruit:'#F29A3A', menu:'#E8C040', menuL:'rgba(40,20,0,.55)', ext:'#B0201A', tyre:'#0A0C0E', chrome:'#7C8488', umbrella:'#A02A20' };
   var C = DAY;
-  function theme(){ C = document.documentElement.getAttribute('data-theme') === 'night' ? NIGHT : DAY; dirty = true; }
+  function theme(){ C = document.documentElement.getAttribute('data-theme') === 'night' ? NIGHT : DAY; dirty = true; if (typeof wake === 'function') wake(); }
 
   // ---------- the world ----------
   var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
@@ -119,7 +121,7 @@
     var o = { t:'panel', i:i, z:Z0 + i * D, it:it, w:it.ar >= 2.2 ? 2.2 : 1.9 };
     o.h = o.w / it.ar;
     if (it.vid){ var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.src = it.vid; v.poster = it.img; o.vid = v; }
-    var im = new Image(); im.decoding = 'async'; im.src = it.img; im.onload = function(){ dirty = true; }; o.img = im;
+    var im = new Image(); im.decoding = 'async'; im.src = it.img; im.onload = function(){ dirty = true; if (typeof wake === 'function') wake(); }; o.img = im;
     // several screens: the sign cycles through them
     o.slides = it.imgs.map(function(src){ var s = new Image(); s.decoding = 'async'; s.src = src; return s; });
     objs.push(o); return o;
@@ -128,8 +130,9 @@
 
   // ---------- camera ----------
   var W = 0, H = 0, DPR = 1, F = 0, VX = 0, VY = 0, zc = 0, yc = 0, dv = [];
+  function W0(){ return stage.clientWidth; }
   function size(){
-    DPR = Math.min(2, devicePixelRatio || 1);
+    DPR = Math.min(W0() < 760 ? 1.5 : 1.25, devicePixelRatio || 1);
     W = stage.clientWidth; H = stage.clientHeight;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     F = Math.max(W * .34, H * .44); VX = W / 2; VY = H * .46;
@@ -473,7 +476,7 @@
       var ew = .13 * u, eh = .5 * u; rr(x - ew / 2, y - eh, ew, eh, ew * .4, C.ext); rr(x - ew * .3, y - eh * 1.12, ew * .6, eh * .14, 2, '#222');
     }
   }
-  function panel(o){
+  function panel(o, mediaOnly){
     var d = o.z - zc; if (d < NEAR) return null;
     var a = Math.max(0, Math.min(1, (d - .35) / .45));               // fades as you walk under it
     if (a <= 0) return null;
@@ -481,6 +484,7 @@
     var tl = P(-o.w / 2, yC - o.h / 2, o.z), br = P(o.w / 2, yC + o.h / 2, o.z);
     var x = tl[0], y = tl[1], w = br[0] - tl[0], h = br[1] - tl[1];
     cx.globalAlpha = a * fog(d) * panelIn;
+    if (!mediaOnly){
     // wires up to the walls, a cap beam and two lanterns on it
     var wl = P(-HALF, yC - o.h / 2 - .9, o.z), wr = P(HALF, yC - o.h / 2 - .9, o.z);
     cx.strokeStyle = C.str; cx.lineWidth = Math.max(.6, 2 / d);
@@ -490,6 +494,7 @@
     cx.save(); cx.shadowColor = C.lit ? 'rgba(0,0,0,.55)' : 'rgba(28,20,17,.28)'; cx.shadowBlur = Math.max(6, w * .05); cx.shadowOffsetY = Math.max(4, h * .04);
     cx.fillStyle = C.frame; cx.fillRect(x - fr, y - fr, w + fr * 2, h + fr * 2); cx.restore();
     cx.fillRect(x - fr * 3, y - fr * 4, w + fr * 6, fr * 3);
+    }
     var src = (o.vid && o.vid.readyState >= 2) ? o.vid : (o.img.complete && o.img.naturalWidth ? o.img : null);
     if (o.slides.length){
       var T = performance.now() / 2600, k = Math.floor(T) % o.slides.length, f = Math.min(1, (T % 1) / .18), prv = o.slides[(k + o.slides.length - 1) % o.slides.length], cur2 = o.slides[k], ga2 = cx.globalAlpha;
@@ -502,34 +507,49 @@
     else { cx.fillStyle = C.shop; cx.fillRect(x, y, w, h); }
     if (C.lit){ [x + w * .06, x + w * .94].forEach(function(lx){ var lg2 = cx.createRadialGradient(lx, y, 0, lx, y, w * .22); lg2.addColorStop(0, 'rgba(255,190,110,.28)'); lg2.addColorStop(1, 'rgba(255,190,110,0)'); cx.fillStyle = lg2; cx.fillRect(lx - w * .22, y, w * .44, w * .22); }); }
     cx.globalAlpha = 1;
-    lantern({ X:-o.w / 2 + .06, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i }, d);
-    lantern({ X:o.w / 2 - .06, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i + 2 }, d);
+    if (!mediaOnly) lantern({ X:-o.w / 2 + .06, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i }, d);
+    if (!mediaOnly) lantern({ X:o.w / 2 - .06, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i + 2 }, d);
     return { x:x, y:y, w:w, h:h, i:o.i, d:d, a:a };
   }
   function fog(d){ return d > FAR - 5 ? Math.max(0, (FAR - d) / 5) : 1; }
 
-  function draw(){
-    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    sky();
-    var rects = [], later = [];
-    for (var i = 0; i < objs.length; i++){
-      var o = objs[i], d = (o.z1 || o.z) - zc;
-      if (o.z - zc > FAR || d < NEAR) continue;
-      cx.globalAlpha = fog(o.z - zc);
-      if (o.t === 'step') step(o);
-      else if (o.t === 'bld') building(o);
-      else if (o.t === 'lan'){ if (o.z - zc > NEAR) lantern(o, o.z - zc); }
-      else if (o.t === 'wire') wire(o);
-      else if (o.t === 'prop') prop(o);
-      else if (o.t === 'panel') later.push(o);
+  function draw(scene){
+    var later = [];
+    if (scene || !sceneOk){
+      if (bg.width !== cv.width || bg.height !== cv.height){ bg.width = cv.width; bg.height = cv.height; }
+      cx = bgCx; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      sky();
+      for (var i = 0; i < objs.length; i++){
+        var o = objs[i], d = (o.z1 || o.z) - zc;
+        if (o.z - zc > FAR || d < NEAR) continue;
+        cx.globalAlpha = fog(o.z - zc);
+        if (o.t === 'step') step(o);
+        else if (o.t === 'bld') building(o);
+        else if (o.t === 'lan'){ if (o.z - zc > NEAR) lantern(o, o.z - zc); }
+        else if (o.t === 'wire') wire(o);
+        else if (o.t === 'prop') prop(o);
+      }
+      cx.globalAlpha = 1; cx = mainCx; sceneOk = true;
     }
-    cx.globalAlpha = 1;
+    // a video or slideshow frame on a settled street: repaint just the picture inside the sign
+    if (!scene && lastRect && lastRect.a >= 1 && panelIn >= 1){
+      var o2 = panels[lastRect.i]; cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.save(); cx.beginPath(); cx.rect(lastRect.x, lastRect.y, lastRect.w, lastRect.h); cx.clip();
+      var r2 = panel(o2, true); cx.restore(); cx.globalAlpha = 1; return r2 ? [r2] : [];
+    }
+    var redrawAll = scene || !lastBox;
+    cx.save();
+    if (!redrawAll){ cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.beginPath(); cx.rect(lastBox[0], lastBox[1], lastBox[2], lastBox[3]); cx.clip(); }
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.drawImage(bg, 0, 0);
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var rects = [];
     // only one design at a time: the next one shows up once the current one has passed
-    var near = null; later.forEach(function(o){ var dd = o.z - zc; if (dd > .35 && (!near || dd < near.z - zc)) near = o; });
+    var near = null; panels.forEach(function(o){ var dd = o.z - zc; if (dd > .35 && dd < FAR && (!near || dd < near.z - zc)) near = o; });
     if (near && near.i !== lastNear){ lastNear = near.i; nearSince = performance.now(); }
     panelIn = near ? Math.min(1, (performance.now() - nearSince) / 450) : 1;
     if (near){ var r = panel(near); if (r) rects.push(r); }
-    cx.globalAlpha = 1;
+    cx.restore(); cx.globalAlpha = 1;
+    // the area a video or slideshow frame touches: the sign, its lanterns above and its shadow below
+    var rr = rects[0]; lastRect = rr || null; lastBox = rr ? [rr.x - rr.w * .1, rr.y - rr.h * .5 - 20, rr.w * 1.2, rr.h * 1.75 + 40] : null;
     return rects;
   }
 
@@ -546,10 +566,10 @@
   function frame(){
     var p = progress();
     var target = walk(p);
-    if (reduce) zc = target; else zc += (target - zc) * .18;
+    if (reduce || Math.abs(target - zc) < .0008) zc = target; else zc += (target - zc) * .18;
     yc = Gs(zc) - EYE + Math.sin(zc / STEP * Math.PI) * .012;        // a small bob with each step
     var vel = p - lastP; lastP = p;
-    swayV += (vel * 6 - sway) * .08; swayV *= .88; sway += swayV; sway = Math.max(-.35, Math.min(.35, sway));
+    swayV += (vel * 6 - sway) * .08; swayV *= .88; sway += swayV; sway = Math.max(-.35, Math.min(.35, sway)); if (Math.abs(sway) < .006 && Math.abs(swayV) < .002 && Math.abs(vel) < 1e-6){ sway = 0; swayV = 0; }
     // which design is at its landing
     var near = -1, best = 1e9;
     panels.forEach(function(o){ var dd = Math.abs(o.z - zc - dv[o.i]); if (o.z - zc > .5 && dd < best){ best = dd; near = o.i; } });
@@ -562,16 +582,33 @@
     hint.style.opacity = Math.max(0, 1 - p / .15).toFixed(3);
     dots.forEach(function(a, i){ a.classList.toggle('cur', showCap && i === curI); a.classList.toggle('past', i < (showCap ? curI : Math.floor(p - .1))); });
     // play only the video you can see
-    panels.forEach(function(o){ if (!o.vid) return; var dd = o.z - zc, on = dd > .4 && dd < 9 && !reduce && !dlg.open;
+    panels.forEach(function(o){ if (!o.vid) return; var dd = o.z - zc, on = dd > .4 && dd < dv[o.i] + 1.6 && !reduce && !dlg.open;   // only near its landing
       if (on && o.vid.paused){ var pp = o.vid.play(); if (pp && pp.catch) pp.catch(function(){}); } else if (!on && !o.vid.paused) o.vid.pause(); });
-    if (visible) rects = draw();
-    requestAnimationFrame(frame);
+    // draw only when something on screen changed; otherwise let the loop sleep
+    var now = performance.now();
+    var moving = Math.abs(target - zc) > .0008 || sway !== 0 || panelIn < 1;
+    var vidOn = panels.some(function(o){ return o.vid && !o.vid.paused && o.z - zc < 9; });
+    var slideOn = panels.some(function(o){ return o.slides.length && o.z - zc > .35 && o.z - zc < 9; });
+    var slideFade = slideOn && ((now / 2600) % 1) < .2;
+    var due = dirty || moving || (slideFade && now - lastDraw > 33) || (vidOn && now - lastDraw > 66);   // videos redraw at ~15fps
+    var sceneMoved = dirty || Math.abs(zc - drawnZ) > .00005 || Math.abs(sway - drawnSway) > .0005;
+    if (visible && due){ rects = draw(sceneMoved); lastDraw = now; dirty = false; if (sceneMoved){ drawnZ = zc; drawnSway = sway; } }
+    if (visible && (moving || vidOn || slideFade || dirty)) requestAnimationFrame(frame);
+    else {
+      running = false;
+      // a slideshow on screen wakes the loop for its next crossfade
+      if (visible && slideOn){ clearTimeout(slideT); slideT = setTimeout(wake, 2600 - (now % 2600) + 5); }
+    }
   }
+  var running = false, lastDraw = 0, slideT = 0, drawnZ = -1, drawnSway = 0;
+  function wake(){ if (!running){ running = true; requestAnimationFrame(frame); } }
   var visible = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(stage);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible){ dirty = true; wake(); } }).observe(stage);
+  addEventListener('scroll', wake, { passive:true });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden){ dirty = true; wake(); } });
   new MutationObserver(theme).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
-  addEventListener('resize', size);
-  theme(); size(); zc = walk(progress()); requestAnimationFrame(frame);
+  addEventListener('resize', function(){ size(); wake(); });
+  theme(); size(); zc = walk(progress()); wake();
 
   // click a design to open it
   function at(e){ var b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
@@ -596,7 +633,7 @@
   }
   function open(i){ fill(i); if (!dlg.open){ dlg.classList.remove('closing'); dlg.showModal(); } }
   function close(){ if (!dlg.open) return; var done = function(){ dlg.classList.remove('closing'); dlg.close(); }; if (reduce){ done(); return; } dlg.classList.add('closing'); setTimeout(done, 210); }
-  dlg.addEventListener('close', function(){ [].forEach.call(body.querySelectorAll('video'), function(v){ v.pause(); }); capBtn.focus({ preventScroll:true }); });
+  dlg.addEventListener('close', function(){ dirty = true; wake(); [].forEach.call(body.querySelectorAll('video'), function(v){ v.pause(); }); capBtn.focus({ preventScroll:true }); });
   dlg.addEventListener('cancel', function(e){ e.preventDefault(); close(); });
   dlg.addEventListener('click', function(e){ if (e.target === dlg) close(); });
   dlg.querySelector('.lp-x').addEventListener('click', close);
