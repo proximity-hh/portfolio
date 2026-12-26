@@ -1030,6 +1030,7 @@ html[data-theme="night"] .lc.lit .lit-body{ opacity:1; }
 
 
 
+
 /* phones: wide close-ups keep a readable size and scroll sideways; frames get slimmer */
 .rl-swipe{ display:none; }
 @media (max-width:760px){
@@ -1047,3 +1048,8 @@ html[data-theme="night"] .lc.lit .lit-body{ opacity:1; }
   .rl-ui-shot{ max-width:100%; min-width:0; }
 }
 @media (max-width:760px){ .st-screen img{ width:100%; max-height:none; height:auto; } }
+/* homepage previews on phones: show the whole recording, never crop its sides */
+@media (max-width:760px){
+  .work-media{ aspect-ratio:auto; }
+  .work-media video{ height:auto; object-fit:contain; }
+}
