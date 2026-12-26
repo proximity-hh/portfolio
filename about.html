@@ -41,7 +41,16 @@
   <section class="ab2">
     <h1 aria-label="Hi, I'm Howard. (你好，我是黃翔晧。)"><span class="tw greet" aria-hidden="true"><span class="tw-t" lang="zh-Hant">你好</span></span><span class="tw mid" aria-hidden="true"><span class="tw-t" lang="zh-Hant">，我是</span></span><span class="tw nm" aria-hidden="true"><span class="tw-t" lang="zh-Hant">黃翔晧。</span><span class="caret"></span></span></h1>
     <div class="ab2-grid">
-      <figure class="ab2-hang" data-swing=".35"><img src="assets/work/howard-1.jpg" alt="Howard reading a menu at a restaurant"></figure>
+      <div class="ab2-hang ab2-stack" data-swing=".25" role="region" aria-roledescription="carousel" aria-label="Photos of Howard">
+        <div class="st-cards">
+          <figure class="st-card"><img src="assets/work/howard-1.jpg" alt="Howard reading a menu at a restaurant"></figure>
+          <figure class="st-card"><video src="assets/work/about/belize.mp4" poster="assets/work/about/belize.jpg" muted loop playsinline preload="metadata" aria-label="A week in San Pedro, Belize: clips from the trip"></video></figure>
+          <figure class="st-card"><img src="assets/work/about/belize-sunset.jpg" alt="Sunset on the beach in San Pedro, Belize" loading="lazy"></figure>
+          <figure class="st-card"><img src="assets/work/about/belize-bluehole.jpg" alt="The Great Blue Hole, Belize, from the air" loading="lazy"></figure>
+          <figure class="st-card"><img src="assets/work/about/belize-boat.jpg" alt="On a boat off San Pedro, Belize" loading="lazy"></figure>
+        </div>
+        <div class="st-ctl"><button type="button" class="st-prev" aria-label="Previous photo">&larr;</button><span class="st-dots" aria-hidden="true"></span><button type="button" class="st-next" aria-label="Next photo">&rarr;</button><span class="st-hint">Swipe through</span></div>
+      </div>
       <div class="ab2-txt">
         <p>I&rsquo;m a product designer with a background in Computer Science from Wilfrid Laurier University. I focus on turning the most complex concepts into immersive experiences.</p>
         <p>I began my design journey in 2016, editing and uploading videos with Sony Vegas Pro and Photoshop CS6. Turning imaginative ideas into a refined product is what keeps me striving and pushes my imagination to its limits.</p>

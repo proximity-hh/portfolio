@@ -353,3 +353,49 @@
   window.hhSwingCollect = collect;
 })();
 
+
+/* About photo stack: drag or swipe the top photo away (or use the arrows) and it goes to the back.
+   The trip video plays only while it's on top or peeking out right behind it. */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ab2-stack'), function(stack){
+    var box = stack.querySelector('.st-cards'), cards = [].slice.call(box.querySelectorAll('.st-card'));
+    var dots = stack.querySelector('.st-dots'), order = cards.map(function(_, i){ return i; });
+    var TILT = [0, -4, 3.5, -2.5, 5], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = true;
+    dots.innerHTML = cards.map(function(){ return '<i></i>'; }).join('');
+    var pips = [].slice.call(dots.children);
+    function layout(){
+      order.forEach(function(ci, k){
+        var c = cards[ci], t = TILT[k % TILT.length];
+        c.style.zIndex = cards.length - k;
+        c.style.transform = k === 0 ? 'none' : 'translate(' + (k * 10) + 'px,' + (-k * 8) + 'px) rotate(' + t + 'deg) scale(' + (1 - k * .03) + ')';
+        c.style.opacity = k > 3 ? 0 : 1;
+        c.classList.toggle('top', k === 0);
+        c.setAttribute('aria-hidden', k === 0 ? 'false' : 'true');
+        var v = c.querySelector('video');
+        if (v){ var on = k <= 1 && seen && !reduce; if (on && v.paused){ v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function(){}); } else if (!on && !v.paused) v.pause(); }
+      });
+      pips.forEach(function(p, i){ p.classList.toggle('on', i === order[0]); });
+    }
+    function next(dir){
+      var top = cards[order[0]];
+      if (!reduce){ top.style.transform = 'translate(' + (dir * 115) + '%,' + (-6) + '%) rotate(' + (dir * 14) + 'deg)'; top.style.opacity = 0; }
+      setTimeout(function(){ order.push(order.shift()); layout(); }, reduce ? 0 : 260);
+    }
+    function prev(){ order.unshift(order.pop()); layout(); }
+    stack.querySelector('.st-next').addEventListener('click', function(){ next(1); });
+    stack.querySelector('.st-prev').addEventListener('click', prev);
+    box.tabIndex = 0;
+    box.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight'){ e.preventDefault(); next(1); } else if (e.key === 'ArrowLeft'){ e.preventDefault(); prev(); } });
+    // drag / swipe the top card
+    var sx = 0, sy = 0, dx = 0, drag = null;
+    box.addEventListener('pointerdown', function(e){ var c = cards[order[0]]; if (!c.contains(e.target) && e.target !== box) return;
+      drag = c; sx = e.clientX; sy = e.clientY; dx = 0; c.classList.add('dragging'); box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove', function(e){ if (!drag) return; dx = e.clientX - sx; var dy = (e.clientY - sy) * .2;
+      drag.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + (dx * .04) + 'deg)'; });
+    function end(){ if (!drag) return; var c = drag; drag = null; c.classList.remove('dragging');
+      if (Math.abs(dx) > Math.min(90, box.clientWidth * .18)) next(dx > 0 ? 1 : -1); else layout(); }
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen = es[0].isIntersecting; layout(); }).observe(box);
+    layout();
+  });
+})();
