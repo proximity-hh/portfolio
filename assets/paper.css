@@ -1326,3 +1326,10 @@ html[data-theme="night"] .cp{ background:rgba(19,17,27,.97); }
 .st-wide video{ object-fit:contain; }
 .st-tag{ position:absolute; left:12px; bottom:12px; padding:4px 10px; border-radius:999px; background:rgba(20,16,14,.62); color:#F7F2E8; font-size:var(--t-meta); line-height:1.4; pointer-events:none; }
 .ab2-stack{ padding-top:clamp(24px,4vw,56px); }
+.st-vc{ position:absolute; right:10px; bottom:10px; display:flex; gap:8px; opacity:0; pointer-events:none; transition:opacity 200ms var(--pe); }
+.st-card.top .st-vc{ opacity:1; pointer-events:auto; }
+.st-vc button{ width:36px; height:36px; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(20,16,14,.62); color:#F7F2E8; cursor:pointer; transition:background 160ms var(--pe); }
+.st-vc button:hover{ background:rgba(20,16,14,.85); }
+.st-vc svg{ width:18px; height:18px; }
+.st-snd .i-on{ display:none; } .st-snd[aria-pressed="true"] .i-on{ display:block; } .st-snd[aria-pressed="true"] .i-off{ display:none; }
+.st-card video:fullscreen{ object-fit:contain; background:#000; }

@@ -372,10 +372,21 @@
         c.classList.toggle('top', k === 0);
         c.setAttribute('aria-hidden', k === 0 ? 'false' : 'true');
         var v = c.querySelector('video');
-        if (v){ var on = k <= 1 && seen && !reduce; if (on && v.paused){ v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function(){}); } else if (!on && !v.paused) v.pause(); }
+        if (v){ var on = (k <= 1 && seen && !reduce) || document.fullscreenElement === v; if (k > 0 && !v.muted){ v.muted = true; syncSnd(); } if (on && v.paused){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } else if (!on && !v.paused) v.pause(); }
       });
       pips.forEach(function(p, i){ p.classList.toggle('on', i === order[0]); });
     }
+    // sound and full screen for the trip video
+    var vid = box.querySelector('video'), snd = stack.querySelector('.st-snd'), fs = stack.querySelector('.st-fs');
+    function syncSnd(){ if (!snd) return; snd.setAttribute('aria-pressed', vid.muted ? 'false' : 'true'); snd.setAttribute('aria-label', vid.muted ? 'Turn sound on' : 'Turn sound off'); }
+    if (vid && snd) snd.addEventListener('click', function(){ vid.muted = !vid.muted; if (!vid.muted){ vid.volume = .8; var p = vid.play(); if (p && p.catch) p.catch(function(){}); } syncSnd(); });
+    if (vid && fs) fs.addEventListener('click', function(){
+      // full screen plays from the start with sound
+      vid.currentTime = 0; vid.muted = false; syncSnd(); var p = vid.play(); if (p && p.catch) p.catch(function(){});
+      if (vid.requestFullscreen) vid.requestFullscreen().catch(function(){}); else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen(); else if (vid.webkitRequestFullscreen) vid.webkitRequestFullscreen();
+    });
+    if (vid){ vid.addEventListener('volumechange', syncSnd);
+      document.addEventListener('fullscreenchange', function(){ if (!document.fullscreenElement){ vid.controls = false; layout(); } else if (document.fullscreenElement === vid) vid.controls = true; }); }
     function next(dir){
       var top = cards[order[0]];
       if (!reduce){ top.style.transform = 'translate(' + (dir * 115) + '%,' + (-6) + '%) rotate(' + (dir * 14) + 'deg)'; top.style.opacity = 0; }
@@ -388,7 +399,7 @@
     box.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight'){ e.preventDefault(); next(1); } else if (e.key === 'ArrowLeft'){ e.preventDefault(); prev(); } });
     // drag / swipe the top card
     var sx = 0, sy = 0, dx = 0, drag = null;
-    box.addEventListener('pointerdown', function(e){ var c = cards[order[0]]; if (!c.contains(e.target) && e.target !== box) return;
+    box.addEventListener('pointerdown', function(e){ var c = cards[order[0]]; if (e.target.closest && e.target.closest('button')) return; if (!c.contains(e.target) && e.target !== box) return;
       drag = c; sx = e.clientX; sy = e.clientY; dx = 0; c.classList.add('dragging'); box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove', function(e){ if (!drag) return; dx = e.clientX - sx; var dy = (e.clientY - sy) * .2;
       drag.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + (dx * .04) + 'deg)'; });
