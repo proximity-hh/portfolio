@@ -120,10 +120,12 @@
   var panels = items.map(function(it, i){
     var o = { t:'panel', i:i, z:Z0 + i * D, it:it, w:it.ar >= 2.2 ? 2.2 : 1.9 };
     o.h = o.w / it.ar;
-    if (it.vid){ var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.src = it.vid; v.poster = it.img; o.vid = v; }
+    if (it.vid){ var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.src = it.vid; v.poster = it.img; o.vid = v;
+      // the sign repaints as soon as the video has a frame to show
+      v.addEventListener('loadeddata', function(){ dirty = true; if (typeof wake === 'function') wake(); }); v.addEventListener('seeked', function(){ dirty = true; if (typeof wake === 'function') wake(); }); }
     var im = new Image(); im.decoding = 'async'; im.src = it.img; im.onload = function(){ dirty = true; if (typeof wake === 'function') wake(); }; o.img = im;
     // several screens: the sign cycles through them
-    o.slides = it.imgs.map(function(src){ var s = new Image(); s.decoding = 'async'; s.src = src; return s; });
+    o.slides = it.imgs.map(function(src){ var s = new Image(); s.decoding = 'async'; s.onload = function(){ dirty = true; if (typeof wake === 'function') wake(); }; s.src = src; return s; });
     objs.push(o); return o;
   });
   objs.sort(function(a, b){ return b.z - a.z; });
@@ -495,15 +497,16 @@
     cx.fillStyle = C.frame; cx.fillRect(x - fr, y - fr, w + fr * 2, h + fr * 2); cx.restore();
     cx.fillRect(x - fr * 3, y - fr * 4, w + fr * 6, fr * 3);
     }
-    var src = (o.vid && o.vid.readyState >= 2) ? o.vid : (o.img.complete && o.img.naturalWidth ? o.img : null);
+    var src = (o.vid && o.vid.readyState >= 2 && o.vid.videoWidth) ? o.vid : (o.img.complete && o.img.naturalWidth ? o.img : null);
     if (o.slides.length){
       var T = performance.now() / 2600, k = Math.floor(T) % o.slides.length, f = Math.min(1, (T % 1) / .18), prv = o.slides[(k + o.slides.length - 1) % o.slides.length], cur2 = o.slides[k], ga2 = cx.globalAlpha;
-      if (prv.complete && prv.naturalWidth) cx.drawImage(prv, x, y, w, h); else if (src) cx.drawImage(src, x, y, w, h);
+      var still = o.img.complete && o.img.naturalWidth ? o.img : null;
+      if (prv.complete && prv.naturalWidth) cx.drawImage(prv, x, y, w, h); else if (src || still) cx.drawImage(src || still, x, y, w, h);
       if (cur2.complete && cur2.naturalWidth){ cx.globalAlpha = ga2 * f; cx.drawImage(cur2, x, y, w, h); cx.globalAlpha = ga2; }
       // little dots for which screen is showing
       for (var sd = 0; sd < o.slides.length; sd++){ cx.fillStyle = sd === k ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.4)'; cx.beginPath(); cx.arc(x + w / 2 + (sd - (o.slides.length - 1) / 2) * Math.max(8, w * .02), y + h - Math.max(8, h * .04), Math.max(2, w * .004), 0, 7); cx.fill(); }
     }
-    else if (src){ try { cx.drawImage(src, x, y, w, h); } catch(e){} }
+    else if (src){ try { cx.drawImage(src, x, y, w, h); } catch(e){ if (o.img.complete && o.img.naturalWidth) cx.drawImage(o.img, x, y, w, h); } }
     else { cx.fillStyle = C.shop; cx.fillRect(x, y, w, h); }
     if (C.lit){ [x + w * .06, x + w * .94].forEach(function(lx){ var lg2 = cx.createRadialGradient(lx, y, 0, lx, y, w * .22); lg2.addColorStop(0, 'rgba(255,190,110,.28)'); lg2.addColorStop(1, 'rgba(255,190,110,0)'); cx.fillStyle = lg2; cx.fillRect(lx - w * .22, y, w * .44, w * .22); }); }
     cx.globalAlpha = 1;
