@@ -19,13 +19,17 @@
     front:'#8E9CA4', wall:'#B6C1C7', plinth:'#8E8880', roof:'#5F7784', eave:'#3E5560', tile:'rgba(40,60,70,.35)', beam:'#7E8E96',
     win:'#DCE2E4', dim:'#9AA8AF', lattice:'rgba(60,80,90,.4)', shop:'#CFC0A8', shelf:'rgba(60,48,40,.3)', counter:'#9C8C78', awn:'#6E8794', lintel:'#5F7784',
     sign:'#B3261E', signTx:'#FBF4E6', lan:'#D63A26', lanHi:'#E8553F', cap:'#3A2620', tas:'#E9A23B', str:'rgba(28,20,17,.5)', plant:'#6F8C5A', pot:'#8C5E48',
-    ppl:'#5A666E', ppl2:'#7A6A62', goods:['#B3261E','#D9A441','#5E7F8C','#E6DED2'], lit:false, frame:'#3A2620', panelGlow:'rgba(28,20,17,.25)' };
+    ppl:'#5A666E', ppl2:'#7A6A62', goods:['#B3261E','#D9A441','#5E7F8C','#E6DED2'], lit:false, frame:'#3A2620', panelGlow:'rgba(28,20,17,.25)',
+    wood:'#9A6A48', woodL:'rgba(60,35,20,.35)', stone:'#C9CCCB', stoneL:'rgba(90,95,100,.35)', streak:'rgba(70,80,85,.12)', curb:'#9C968D', gutter:'#8A847B', moss:'#7C9466', stain:'rgba(70,64,58,.16)', grate:'#6E6A64',
+    pipe:'#7D8A90', ac:'#D9DDDE', acL:'rgba(60,70,75,.45)', vine:'#5F8050', vine2:'#7FA068', lamp:null, plaque:'#6A4FA3', plaqueTx:'#F4EEFA', banner:'#C8372A', bannerTx:'#FBF4E6', corr:'rgba(60,80,90,.35)' };
   var NIGHT = { skyT:'#0D1226', skyB:'#3B3456', glow:'rgba(242,150,90,.22)', hill2:'#262D48', hill:'#1C2238', sea:'#2A3658', seaL:'rgba(242,178,74,.35)', far:'#2A2740', farWin:'#F2B24A', star:'#F4EAD8',
     step:'#3E2C24', riser:'#33241D', nose:'rgba(255,190,120,.32)', joint:'rgba(0,0,0,.25)', path:'rgba(255,170,90,.10)', rail:'#120C0A',
     front:'#24170F', wall:'#33221A', plinth:'#2A1C16', roof:'#150E0C', eave:'#0A0605', tile:'rgba(0,0,0,.4)', beam:'#1A100C',
     win:'#F2A94A', dim:'#5A3B26', lattice:'rgba(60,30,10,.55)', shop:'#E8964A', shelf:'rgba(90,40,15,.45)', counter:'#5A321C', awn:'#1E1410', lintel:'#150E0C',
     sign:'#C2331F', signTx:'#FFE1A0', lan:'#F29A4A', lanHi:'#FFE1B0', cap:'#6E1A13', tas:'#F2B24A', str:'rgba(244,234,216,.4)', plant:'#2F3A22', pot:'#3A2218',
-    ppl:'#120C10', ppl2:'#1E1418', goods:['#C2331F','#FFE1A0','#7A4A2A','#F7D9A8'], lit:true, frame:'#6E1A13', panelGlow:'rgba(255,160,80,.45)' };
+    ppl:'#120C10', ppl2:'#1E1418', goods:['#C2331F','#FFE1A0','#7A4A2A','#F7D9A8'], lit:true, frame:'#6E1A13', panelGlow:'rgba(255,160,80,.45)',
+    wood:'#3E2618', woodL:'rgba(0,0,0,.35)', stone:'#3A3230', stoneL:'rgba(0,0,0,.35)', streak:'rgba(0,0,0,.18)', curb:'#4A362C', gutter:'#2A1E18', moss:'#2E3A24', stain:'rgba(0,0,0,.18)', grate:'#1E1612',
+    pipe:'#1E1410', ac:'#4A3C34', acL:'rgba(0,0,0,.4)', vine:'#25301C', vine2:'#34422A', lamp:'#FFD79A', plaque:'#4E3A86', plaqueTx:'#F2E6FF', banner:'#B02A1E', bannerTx:'#FFE1A0', corr:'rgba(0,0,0,.35)' };
   var C = DAY;
   function theme(){ C = document.documentElement.getAttribute('data-theme') === 'night' ? NIGHT : DAY; dirty = true; }
 
@@ -38,7 +42,12 @@
   var objs = [];                                                          // {z, draw(ctx)} drawn far to near
   var SIGNS = ['九份','茶','芋圓','老街','茶樓','酥','阿妹','豆花'];
   // steps
-  for (var z = 0; z < LEN; z += STEP) objs.push({ t:'step', z:z, z1:z + STEP });
+  for (var z = 0; z < LEN; z += STEP){
+    var st = { t:'step', z:z, z1:z + STEP, joints:[], stains:[], grate:rnd() < .06, mossL:rnd() < .5, mossR:rnd() < .5, fern:rnd() < .12 ? (rnd() < .5 ? -1 : 1) : 0 };
+    var off = rnd() * .5; for (var jx = -HALF + .35 + off; jx < HALF - .2; jx += .5 + rnd() * .35) st.joints.push(jx);
+    for (var si = 0; si < 2; si++) if (rnd() < .5) st.stains.push([(rnd() - .5) * 2.4, rnd() * .6, .15 + rnd() * .3]);
+    objs.push(st);
+  }
   // buildings, both sides
   [-1, 1].forEach(function(sg){
     var z = 0;
@@ -51,6 +60,14 @@
       for (var bi = 0; bi < bays; bi++) for (var sh = 0; sh < 3; sh++) for (var g = 0; g < 3; g++) b.goods.push(rnd() < .8 ? 1 + ((rnd() * 4) | 0) : 0);
       b.bays = bays;
       for (var q = z + .15; q < z + L - .1; q += .3) b.plants.push(rnd() < .6 ? q : null);
+      var mr = rnd(); b.mat = mr < .4 ? 'wood' : mr < .7 ? 'plaster' : 'stone';
+      b.pipe = rnd() < .45 ? z + .08 + rnd() * (L - .16) : null;
+      b.ac = rnd() < .35 ? z + .2 + rnd() * (L - .5) : null;
+      b.vine = rnd() < .55; b.vineSeed = rnd() * 9;
+      b.lamp = rnd() < .5 ? z + L * .5 : null;
+      b.plaque = !b.sign && rnd() < .35 ? ['香草舖子','九份茶坊','芋圓','古早味','茶館'][(rnd() * 5) | 0] : null;
+      b.banner = rnd() < .3 ? ['阿妹茶樓','九份老街','手工芋圓'][(rnd() * 3) | 0] : null;
+      b.corr = rnd() < .4;
       objs.push(b);
       for (var c = z + .25; c < z + L - .1; c += .55) objs.push({ t:'lan', z:c, X:sg * (HALF - .34), Y:-1.62, base:z, r:.13, ch:rnd() < .5 ? '九' : '份', ph:rnd() * 6 });
       if (rnd() < .7) for (var c2 = z + .5; c2 < z + L - .1; c2 += .7) objs.push({ t:'lan', z:c2, X:sg * (HALF - .3), Y:-3.25, base:z, r:.11, ph:rnd() * 6 });
@@ -137,13 +154,35 @@
   }
   var TC = getComputedStyle(document.documentElement).getPropertyValue('--tc') || 'serif';
 
+  // big signs fade out as you come alongside them, so they never swamp the view
+  function nearA(z){ var d = z - zc; return Math.max(0, Math.min(1, (d - 1.9) / 1.3)); }
   function building(o){
     var z0 = Math.max(o.z, zc + NEAR), z1 = o.z1; if (z1 <= z0) return;
     var X = o.s * HALF, Xo = o.s * 6, base = G(o.z), roof = base + o.roof, d0 = z0 - zc;
     var lw = function(v){ return Math.max(.5, v / d0); };
     // front face (only when the building's near end is in view)
     if (o.z >= zc + NEAR) quad(P(X, base + 4, o.z), P(Xo, base + 4, o.z), P(Xo, roof, o.z), P(X, roof, o.z), C.front);
-    quad(P(X, G(z0) + .05, z0), P(X, roof, z0), P(X, roof, z1), P(X, G(z1) + .05, z1), C.wall);
+    quad(P(X, G(z0) + .05, z0), P(X, roof, z0), P(X, roof, z1), P(X, G(z1) + .05, z1), o.mat === 'wood' ? C.wood : o.mat === 'stone' ? C.stone : C.wall);
+    if (d0 < 11){
+      if (o.mat === 'wood'){            // clapboard siding
+        for (var yy = base - 2.1; yy > roof + .2; yy -= .16) seg(P(X, yy, z0), P(X, yy, z1), C.woodL, Math.max(.4, 1.1 / d0));
+      } else if (o.mat === 'stone'){    // laid blocks
+        var row = 0;
+        for (var ys = base - 2.1; ys > roof + .25; ys -= .28, row++){
+          seg(P(X, ys, z0), P(X, ys, z1), C.stoneL, Math.max(.4, 1.1 / d0));
+          for (var zs = o.z + (row % 2 ? .2 : .05); zs < o.z1; zs += .4) if (zs > zc + NEAR) seg(P(X, ys, zs), P(X, ys - .28, zs), C.stoneL, Math.max(.4, 1 / (zs - zc)));
+        }
+      } else {                           // weathered plaster: rain streaks under the eave
+        for (var k2 = 0; k2 < 3; k2++){ var sz = o.z + (k2 + .3) * (o.z1 - o.z) / 3; if (sz < zc + NEAR) continue;
+          quad(P(X, roof + .35, sz), P(X, base - 2.2, sz), P(X, base - 2.2, sz + .08), P(X, roof + .35, sz + .08), C.streak); }
+      }
+    }
+    // drainpipe and an air conditioner on the wall
+    if (o.pipe && o.pipe > zc + NEAR) seg(P(X - o.s * .03, roof + .3, o.pipe), P(X - o.s * .03, G(o.pipe), o.pipe), C.pipe, Math.max(.8, 5 / (o.pipe - zc)));
+    if (o.ac && o.ac > zc + NEAR){ var ay = base - 2.9, Xa = X - o.s * .02, Xb = X - o.s * .3;
+      quad(P(Xa, ay, o.ac), P(Xb, ay, o.ac), P(Xb, ay + .32, o.ac), P(Xa, ay + .32, o.ac), C.ac);
+      quad(P(Xb, ay, o.ac), P(Xb, ay, o.ac + .42), P(Xb, ay + .32, o.ac + .42), P(Xb, ay + .32, o.ac), C.ac);
+      for (var al = .08; al < .3; al += .07) seg(P(Xb, ay + al, o.ac + .05), P(Xb, ay + al, o.ac + .37), C.acL, Math.max(.4, 1.2 / (o.ac - zc))); }
     // posts and beam
     [o.z + .05, (o.z + o.z1) / 2, o.z1 - .05].forEach(function(q){ if (q > zc + NEAR) seg(P(X, roof + .3, q), P(X, base - 1.95, q), C.beam, Math.max(.5, 4 / (q - zc))); });
     seg(P(X, base - 1.95, z0), P(X, base - 1.95, z1), C.beam, lw(3));
@@ -164,6 +203,31 @@
     // plants on the balcony
     cx.fillStyle = C.plant;
     o.plants.forEach(function(q){ if (q == null || q < zc + NEAR) return; var c = P(X - o.s * .06, base - 2.07, q), r = .17 * F / (q - zc) / 2; cx.beginPath(); cx.ellipse(c[0], c[1], r * 1.25, r * .85, 0, 0, 7); cx.fill(); });
+    // vines spilling over the eave
+    if (o.vine){ var vz = Math.max(o.z + .1, zc + NEAR + .05);
+      for (var vq = vz; vq < o.z1 - .05; vq += .16){
+        var hang = .25 + .45 * Math.abs(Math.sin(vq * 5.3 + o.vineSeed));
+        for (var vy = 0; vy < hang; vy += .1){ var vc = P(Xe + o.s * .02, ye + vy, vq), vr = .07 * F / (vq - zc) * (1 - vy / hang * .5);
+          cx.fillStyle = (Math.round(vq * 10 + vy * 10) % 2) ? C.vine : C.vine2; cx.beginPath(); cx.arc(vc[0], vc[1], Math.max(.6, vr), 0, 7); cx.fill(); } } }
+    // a wall lamp, lit at night
+    if (o.lamp && o.lamp > zc + NEAR){ var lp = P(X - o.s * .08, base - 1.92, o.lamp), lr = .05 * F / (o.lamp - zc);
+      if (C.lamp){ var lgl = cx.createRadialGradient(lp[0], lp[1], 0, lp[0], lp[1], lr * 8); lgl.addColorStop(0, 'rgba(255,215,154,.55)'); lgl.addColorStop(1, 'rgba(255,215,154,0)'); cx.fillStyle = lgl; cx.fillRect(lp[0] - lr * 8, lp[1] - lr * 8, lr * 16, lr * 16); }
+      cx.fillStyle = C.lamp || C.pipe; cx.fillRect(lp[0] - lr, lp[1] - lr, lr * 2, lr * 2.4); }
+    // horizontal plaque over the shop
+    if (o.plaque){ var pm = (o.z + o.z1) / 2, ga = cx.globalAlpha; cx.globalAlpha = ga * nearA(pm); if (cx.globalAlpha > .01 && pm - .32 > zc + NEAR){
+      var Xp = X - o.s * .03, p0 = P(Xp, base - 2.55, pm - .32), p1 = P(Xp, base - 2.0, pm - .32), p2 = P(Xp, base - 2.0, pm + .32), p3 = P(Xp, base - 2.55, pm + .32);
+      quad(p0, p1, p2, p3, C.plaque); quad(P(Xp, base - 2.6, pm - .35), P(Xp, base - 2.55, pm - .35), P(Xp, base - 2.55, pm + .35), P(Xp, base - 2.6, pm + .35), C.frame);
+      var pfs = Math.min((p1[1] - p0[1]) * .5, Math.abs(p2[0] - p0[0]) / o.plaque.length * 1.1);
+      if (pfs > 5){ cx.fillStyle = C.plaqueTx; cx.font = pfs.toFixed(1) + 'px ' + TC; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        for (var pc2 = 0; pc2 < o.plaque.length; pc2++){ var tz = pm - .26 + .52 * (pc2 + .5) / o.plaque.length, tp = P(Xp, base - 2.28, tz); cx.fillText(o.plaque[pc2], tp[0], tp[1]); } } } cx.globalAlpha = ga; }
+    // a cloth banner hung out over the stairs from a pole
+    if (o.banner){ var bz = o.z + .3, gb = cx.globalAlpha; cx.globalAlpha = gb * nearA(bz); if (cx.globalAlpha > .01 && bz > zc + NEAR + .1){
+      var Xb2 = X - o.s * .55, b0 = P(X, base - 3.4, bz), b1 = P(Xb2, base - 3.4, bz); seg(b0, b1, C.beam, Math.max(.8, 4 / (bz - zc)));
+      var c0 = P(Xb2 + o.s * .06, base - 3.38, bz), c1 = P(Xb2 + o.s * .3, base - 3.38, bz), c2 = P(Xb2 + o.s * .3, base - 2.1, bz), c3 = P(Xb2 + o.s * .06, base - 2.1, bz);
+      quad(c0, c1, c2, c3, C.banner);
+      var bfs = Math.min(Math.abs(c1[0] - c0[0]) * .7, (c3[1] - c0[1]) / o.banner.length * .75);
+      if (bfs > 5){ cx.fillStyle = C.bannerTx; cx.font = bfs.toFixed(1) + 'px ' + TC; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        for (var bc = 0; bc < o.banner.length; bc++) cx.fillText(o.banner[bc], (c0[0] + c1[0]) / 2, c0[1] + (c3[1] - c0[1]) * (bc + .55) / o.banner.length); } } cx.globalAlpha = gb; }
     // shopfront with shelves of goods
     var top = base - 1.75, a0 = Math.max(o.z + .06, zc + NEAR), a1 = o.z1 - .06;
     if (a1 > a0){
@@ -188,29 +252,52 @@
     }
     quad(P(X, top, z0), P(X, top - .18, z0), P(X, top - .18, z1), P(X, top, z1), C.lintel);
     quad(P(X, top - .13, z0), P(X - o.s * .52, top + .13, z0), P(X - o.s * .52, top + .13, z1), P(X, top - .13, z1), C.awn);
+    if (o.corr && d0 < 9) for (var cz = Math.max(o.z, zc + NEAR); cz < o.z1; cz += .08) seg(P(X, top - .13, cz), P(X - o.s * .52, top + .13, cz), C.corr, Math.max(.4, 1 / (cz - zc)));
     if (o.pot && o.z + .2 > zc + NEAR){ var pc = P(X - o.s * .18, base, o.z + .2), pr2 = .2 * F / (o.z + .2 - zc) / 2;
       cx.fillStyle = C.pot; cx.fillRect(pc[0] - pr2 * .6, pc[1] - pr2 * 1.1, pr2 * 1.2, pr2 * 1.1); cx.fillStyle = C.plant; cx.beginPath(); cx.ellipse(pc[0], pc[1] - pr2 * 1.6, pr2 * 1.1, pr2 * .9, 0, 0, 7); cx.fill(); }
     // vertical signboard
     if (o.sign && L > .9){
-      var m2 = (o.z + o.z1) / 2; if (m2 - .17 > zc + NEAR){
+      var m2 = (o.z + o.z1) / 2, gs = cx.globalAlpha; cx.globalAlpha = gs * nearA(m2); if (cx.globalAlpha > .01 && m2 - .17 > zc + NEAR){
         var Xs = X - o.s * .04, q0 = P(Xs, base - 3.3, m2 - .17), q1 = P(Xs, base - 1.95, m2 - .17), q2 = P(Xs, base - 1.95, m2 + .17), q3 = P(Xs, base - 3.3, m2 + .17);
         quad(q0, q1, q2, q3, C.sign);
         var hh = q1[1] - q0[1], fs = Math.min(Math.abs(q2[0] - q0[0]) * .8, hh / o.sign.length * .8);
         if (fs > 5){ cx.fillStyle = C.signTx; cx.font = fs.toFixed(1) + 'px ' + TC; cx.textAlign = 'center'; cx.textBaseline = 'middle';
           for (var ci = 0; ci < o.sign.length; ci++) cx.fillText(o.sign[ci], (q0[0] + q2[0]) / 2, q0[1] + hh * (ci + .55) / o.sign.length); }
       }
+      cx.globalAlpha = gs;
     }
   }
 
   function step(o){
     var a = Math.max(o.z, zc + NEAR), b = o.z1; if (b <= a) return;
-    var y = G(o.z), d = a - zc;
+    var y = G(o.z), d = a - zc, far = d > 10;
     quad(P(-HALF, y, a), P(HALF, y, a), P(HALF, y, b), P(-HALF, y, b), C.step);
+    // stone curbs and a gutter along each wall
+    quad(P(-HALF, y, a), P(-HALF + .16, y, a), P(-HALF + .16, y, b), P(-HALF, y, b), C.curb);
+    quad(P(HALF - .16, y, a), P(HALF, y, a), P(HALF, y, b), P(HALF - .16, y, b), C.curb);
+    quad(P(-HALF + .16, y, a), P(-HALF + .24, y, a), P(-HALF + .24, y, b), P(-HALF + .16, y, b), C.gutter);
+    quad(P(HALF - .24, y, a), P(HALF - .16, y, a), P(HALF - .16, y, b), P(HALF - .24, y, b), C.gutter);
     quad(P(-.42, y, a), P(.42, y, a), P(.42, y, b), P(-.42, y, b), C.path);
+    if (!far){
+      // worn patches where people tread
+      o.stains.forEach(function(s){ var zz = o.z + .04 + s[1] * (STEP - .1); if (zz < zc + NEAR) return; var c = P(s[0], y, zz + .06), rx = s[2] * F / (zz - zc) / 2, ry = rx * .28;
+        cx.fillStyle = C.stain; cx.beginPath(); cx.ellipse(c[0], c[1], rx, ry, 0, 0, 7); cx.fill(); });
+      // slab joints, staggered from step to step
+      o.joints.forEach(function(xj){ seg(P(xj, y, a), P(xj, y, b), C.joint, Math.max(.4, 1.3 / d)); });
+      // a drain grate now and then
+      if (o.grate && o.z + .05 > zc + NEAR){ var g0 = P(-.3, y, o.z + .06), g1 = P(.3, y, o.z + .06), g2 = P(.3, y, o.z + .26), g3 = P(-.3, y, o.z + .26);
+        quad(g0, g1, g2, g3, C.grate); for (var gx = -.24; gx < .3; gx += .08) seg(P(gx, y, o.z + .08), P(gx, y, o.z + .24), C.step, Math.max(.4, 1.2 / d)); }
+      // moss at the foot of the walls
+      cx.fillStyle = C.moss;
+      [[o.mossL, -HALF + .2], [o.mossR, HALF - .2]].forEach(function(m){ if (!m[0]) return; var c = P(m[1], y, a + .08), r = .08 * F / d; cx.beginPath(); cx.ellipse(c[0], c[1], r * 1.6, r * .45, 0, 0, 7); cx.fill(); });
+      // ferns growing out of the curb
+      if (o.fern && a + .1 > zc + NEAR){ var fc = P(o.fern * (HALF - .12), y, a + .1), fr = .16 * F / d; cx.strokeStyle = C.vine2; cx.lineWidth = Math.max(.6, fr * .12);
+        for (var fl = -2; fl <= 2; fl++){ cx.beginPath(); cx.moveTo(fc[0], fc[1]); cx.quadraticCurveTo(fc[0] + fl * fr * .3, fc[1] - fr, fc[0] + fl * fr * .55 - o.fern * fr * .3, fc[1] - fr * .5); cx.stroke(); } }
+    }
     if (o.z >= zc + NEAR){
-      // the drop to this tread: a thin riser in shadow, the lit nose of the step above
+      // the shadowed drop just beyond the nose, then the lit nose itself
+      quad(P(-HALF, y, a), P(HALF, y, a), P(HALF, y, a + .035), P(-HALF, y, a + .035), C.riser);
       seg(P(-HALF, y, a), P(HALF, y, a), C.nose, Math.max(.6, 2.6 / d));
-      if (d < 6) for (var j = 1; j < 5; j++){ var xj = -HALF + j * .6 + Math.sin(o.z * 7 + j) * .1; seg(P(xj, y, a), P(xj, y, b), C.joint, Math.max(.4, 1.2 / d)); }
     }
     // hand rail down the left side
     if (o.z >= zc + NEAR && Math.round(o.z / STEP) % 3 === 0) seg(P(-1.22, y, o.z), P(-1.22, y - .8, o.z), C.rail, Math.max(.6, 3 / d));
