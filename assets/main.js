@@ -213,15 +213,18 @@
     if (!cur){ ind.style.opacity = 0; return; }
     var prev = null; try { prev = sessionStorage.getItem('pn-from'); } catch(e){}
     var from = prev && nav.querySelector('a[data-k="' + prev + '"]');
-    if (from && from !== cur){ go(from, true); requestAnimationFrame(function(){ requestAnimationFrame(function(){ go(cur); }); }); }
+    // where the browser animates pages, the transition already carries the pill: just place it
+    if (from && from !== cur && !('onpagereveal' in window)){ go(from, true); requestAnimationFrame(function(){ requestAnimationFrame(function(){ go(cur); }); }); }
     else go(cur, true);
   }
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+  // place the pill before the first paint, so the page transition captures it in place; re-place once fonts settle
+  start();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (cur) go(nav.querySelector('a.on') || cur, true); });
   links.forEach(function(a){
     a.addEventListener('mouseenter', function(){ set(hov, box(a)); nav.classList.add('hovering'); });
     a.addEventListener('click', function(){
       try { sessionStorage.setItem('pn-from', cur ? cur.getAttribute('data-k') : ''); } catch(e){}
-      if (a !== cur) go(a);
+      if (a !== cur && !('onpagereveal' in window)) go(a);
     });
   });
   nav.addEventListener('mouseleave', function(){ nav.classList.remove('hovering'); });

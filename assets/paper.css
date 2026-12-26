@@ -1195,7 +1195,6 @@ html.vt-theme header.top, html.vt-theme .vt-propr, html.vt-theme .vt-stylus, htm
 ::view-transition-image-pair(cs-propr), ::view-transition-image-pair(cs-stylus), ::view-transition-image-pair(cs-frontrun){ overflow:clip; border-radius:12px; }
 ::view-transition-old(cs-propr), ::view-transition-old(cs-stylus), ::view-transition-old(cs-frontrun),
 ::view-transition-new(cs-propr), ::view-transition-new(cs-stylus), ::view-transition-new(cs-frontrun){ height:100%; object-fit:cover; object-position:top; animation-duration:560ms; }
-::view-transition-group(top){ animation-duration:0s; }
 @media (prefers-reduced-motion: reduce){ ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*){ animation:none !important; } }
 /* browsers without cross-page transitions get a short fade */
 html.leaving body{ opacity:0; transform:translateY(-6px); transition:opacity 180ms var(--pe), transform 180ms var(--pe); }
@@ -1267,3 +1266,27 @@ html[data-theme="night"] .cp{ background:rgba(19,17,27,.88); }
 .chips2.hung li:hover{ background:#B3261E; color:#FBF4E6; border-color:#B3261E; }
 .tl li::before{ transition:background 240ms var(--pe), box-shadow 240ms var(--pe); }
 .tl li:hover::before{ background:var(--gold); box-shadow:0 0 0 5px rgba(233,162,59,.25); }
+
+/* ============================================================
+   v7: plainer headings, quieter work list, nav in step with pages
+   ============================================================ */
+/* section headings on About and the old case studies: no rule, no hooked tips */
+.ab2-h, .cs-sec > header{ border-bottom:0; padding-bottom:0; background:none; }
+.ab2-h::before, .ab2-h::after, .cs-sec > header::before, .cs-sec > header::after{ content:none; display:none; }
+/* work list: one serif for the title in ink, meta as quiet text, body in the sans */
+.work-meta{ align-items:baseline; margin-top:16px; }
+.work-title{ color:var(--ink); }
+.work-row:hover .work-title{ color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; text-decoration-color:var(--rule-2); }
+.work-tags{ gap:0; }
+.work-tags span{ height:auto; padding:0; border:0; border-radius:0; font-size:var(--t-meta); color:var(--ink-3); }
+.work-tags span + span::before{ content:"\00B7"; margin:0 8px; color:var(--ink-3); }
+.work-one{ margin-top:4px; max-width:60ch; color:var(--ink-2); }
+/* the pill moves with the page: it is its own piece of the page transition, on the same curve and time */
+.pn-ind{ view-transition-name:pn-ind; }
+html.vt-theme .pn-ind{ view-transition-name:none; }
+::view-transition-group(pn-ind){ animation-duration:420ms; animation-timing-function:var(--pe); }
+::view-transition-group(top){ animation-duration:420ms; }
+::view-transition-old(top){ animation:vt-fade-out 200ms var(--pe) both; }
+::view-transition-new(top){ animation:vt-fade-in 420ms var(--pe) both; }
+@keyframes vt-fade-out{ to{ opacity:0; } }
+@keyframes vt-fade-in{ from{ opacity:0; } }
