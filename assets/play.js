@@ -13,8 +13,9 @@
   var cur = -1;
 
   // lanes across the sky (fractions of width) and depth for each lantern
-  var LANES_D = [.66, .52, .78, .58, .72, .5, .8, .62], LANES_M = [.42, .58, .5, .4, .6, .46, .56, .5];
-  var DEPTH = [1, .8, .92, .72, 1, .84, .76, .95];
+  var LANES_D = [.7, .3, .86, .48, .16, .66, .38, .9], LANES_M = [.38, .66, .5, .3, .7, .44, .6, .52];
+  var DEPTH = [1.08, .82, .96, .74, 1.02, .88, .78, 1];
+  var TILT = [-3.5, 2.5, -1.5, 4, -2.5, 3, -4, 1.5];
 
   var lans = items.map(function(it, i){
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sl'; b.setAttribute('aria-haspopup', 'dialog');
@@ -50,17 +51,18 @@
   function size(){
     W = sky.clientWidth; H = sky.clientHeight; mobile = W < 760;
     // equal area for every design, so wide banners and squarer pages read the same size
-    var area = mobile ? Math.pow(W * .7, 2) / 1.6 : Math.pow(Math.min(520, Math.max(340, W * .33)), 2) / 1.6;
-    lans.forEach(function(L){ L.w = Math.min(Math.sqrt(area * L.ar), mobile ? W * .9 : Math.min(680, W * .5)) * L.depth; L.el.style.setProperty('--w', L.w.toFixed(0) + 'px'); L.el.style.zIndex = Math.round(L.depth * 10); });
+    var area = mobile ? Math.pow(W * .92, 2) / 1.6 : Math.pow(Math.min(860, Math.max(480, W * .5)), 2) / 1.6;
+    lans.forEach(function(L){ L.w = Math.min(Math.sqrt(area * L.ar), mobile ? W * 1.05 : Math.min(1000, W * .72)) * L.depth; L.el.style.setProperty('--w', L.w.toFixed(0) + 'px'); L.el.style.zIndex = Math.round(L.depth * 10); L.el.style.setProperty('--z', Math.round(L.depth * 10)); });
   }
   function place(L, t){
     var lane = (mobile ? LANES_M : LANES_D)[L.i % 8];
     var h = L.w / L.ar + 90;                    // cap + paper + base + flame + tag
-    var span = (H + h + 80) * 2.1;             // a loop is longer than the climb, so lanterns come in a calm stream
+    var span = (H + h + 80) * 1.35;             // a loop is longer than the climb, so lanterns come in a calm stream
     var y = H + 40 - L.p * span;
     var x = lane * W - L.w / 2 + Math.sin(t * .00022 + L.i * 1.9) * (mobile ? 10 : 22);
-    x = Math.max(mobile ? 8 : W * .34, Math.min(W - L.w - 12, x));
-    var r = Math.sin(t * .00035 + L.i * 1.3) * 1.6;
+    // a collage: panels may bleed a little past the edges, each with its own tilt
+    x = Math.max(-L.w * .12, Math.min(W - L.w * .88, x));
+    var r = TILT[L.i % 8] + Math.sin(t * .00035 + L.i * 1.3) * .8;
     L.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg)';
     var on = y < H && y > -h;
     L.el.style.visibility = on ? 'visible' : 'hidden';
@@ -73,7 +75,7 @@
   function frame(t){
     var dt = Math.min(60, t - last); last = t;
     if (!dlg.open && visible){
-      var rate = mobile ? 1 / 64000 : 1 / 76000;
+      var rate = mobile ? 1 / 70000 : 1 / 90000;
       lans.forEach(function(L){ if (!L.held) L.p = (L.p + dt * rate) % 1; place(L, t); });
       dots.forEach(function(D){
         D.p = (D.p + dt * D.sp / 1000) % 1;

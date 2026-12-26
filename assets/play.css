@@ -15,7 +15,7 @@
 .sky-hill{ position:absolute; left:0; right:0; bottom:18%; width:100%; height:34%; z-index:1; pointer-events:none; }
 .sky-far, .sky-fly{ position:absolute; inset:0; }
 .sky-far{ z-index:2; pointer-events:none; }
-.sky-fly{ z-index:3; -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 12%); mask-image:linear-gradient(to bottom, transparent 0, #000 12%); }
+.sky-fly{ z-index:3; -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 8%); mask-image:linear-gradient(to bottom, transparent 0, #000 8%); }
 .sky-street{ position:absolute; inset:0; pointer-events:none; }
 .jf-l, .jf-r, .jf-steps{ z-index:4; }
 .jf-x{ z-index:2; }
@@ -24,6 +24,10 @@
 .jf-x{ left:0; right:0; top:47%; width:100%; height:150px; max-width:none; bottom:auto; }
 .jf-steps{ position:absolute; left:0; right:0; bottom:0; width:100%; height:6%; }
 .sky-copy{ position:relative; z-index:6; padding-top:clamp(32px,6vh,72px); pointer-events:none; }
+/* a pool of night behind the heading, so the collage can pass under it */
+.sky-copy::before{ content:""; position:absolute; left:-10%; top:-20%; width:min(980px,110%); height:150%; z-index:-1;
+  background:radial-gradient(closest-side, rgba(12,10,21,.86), rgba(12,10,21,.6) 55%, rgba(12,10,21,0)); }
+.sl.held{ z-index:30 !important; }
 .sky-copy > *{ max-width:34rem; }
 .al-label{ margin:0 0 12px; font-size:var(--t-meta); color:#9C8FA8; }
 .sky-copy h1{ margin:0; max-width:15ch; font-family:var(--serif); font-weight:400; font-size:clamp(44px,4.6vw,68px); line-height:1.04; letter-spacing:-.01em; text-shadow:0 2px 24px rgba(12,10,21,.6); }
@@ -54,14 +58,14 @@
 .sl-base i:first-child{ left:0; transform-origin:top; transform:rotate(-24deg); } .sl-base i:last-child{ right:0; transform-origin:top; transform:rotate(24deg); }
 .sl-flame{ display:block; width:12px; height:18px; margin:0 auto; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:radial-gradient(circle at 50% 70%, #FFF4D6, #FFB347 55%, rgba(255,120,40,0) 75%); }
 .sl-tag{ display:flex; flex-direction:column; align-items:center; gap:2px; margin-top:8px; text-align:center; text-shadow:0 1px 12px rgba(12,10,21,.9); }
-.sl-tag b{ font-family:var(--serif); font-weight:400; font-size:20px; line-height:1.15; color:#F4EAD8; }
+.sl-tag b{ font-family:var(--serif); font-weight:400; font-size:24px; line-height:1.15; color:#F4EAD8; }
 .sl-tag small{ font-size:12px; color:#B8AABD; }
 .sl:hover .sl-glow, .sl:focus-visible .sl-glow, .sl.held .sl-glow{ opacity:1; }
 .sl:hover .sl-paper, .sl:focus-visible .sl-paper, .sl.held .sl-paper{ box-shadow:0 0 0 2px rgba(255,210,150,.85), 0 0 40px 6px rgba(255,160,80,.5); }
 .sl:focus-visible{ outline:none; }
 .sl:focus-visible .sl-tag b{ text-decoration:underline; text-decoration-color:#E25A3F; text-underline-offset:4px; }
 .sl-inner{ display:block; transition:transform 300ms var(--pe); }
-.sl:hover .sl-inner, .sl:focus-visible .sl-inner, .sl.held .sl-inner{ transform:scale(1.06); }
+.sl:hover .sl-inner, .sl:focus-visible .sl-inner, .sl.held .sl-inner{ transform:scale(1.03); }
 
 .al-list{ position:relative; z-index:6; margin:24px auto 0; max-width:var(--max); padding:0 var(--gut); list-style:none; display:grid; gap:8px; }
 .al-list span{ color:#9C8FA8; }
@@ -70,7 +74,7 @@
   .sky{ height:max(680px, calc(100svh - 60px)); }
   .jf{ height:46%; max-width:40%; }
   .jf-x{ top:56%; height:110px; }
-  .sky-fly{ -webkit-mask-image:linear-gradient(to bottom, transparent 30%, #000 50%); mask-image:linear-gradient(to bottom, transparent 30%, #000 50%); }
+  .sky-fly{ -webkit-mask-image:linear-gradient(to bottom, transparent 10%, #000 24%); mask-image:linear-gradient(to bottom, transparent 10%, #000 24%); }
   .sky-copy h1{ font-size:clamp(38px,10vw,52px); }
   .al-intro{ font-size:16px; }
   .sl-tag b{ font-size:17px; } .sl-tag small{ font-size:11px; }
