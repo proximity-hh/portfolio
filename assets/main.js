@@ -360,14 +360,14 @@
   [].forEach.call(document.querySelectorAll('.ab2-stack'), function(stack){
     var box = stack.querySelector('.st-cards'), cards = [].slice.call(box.querySelectorAll('.st-card'));
     var dots = stack.querySelector('.st-dots'), order = cards.map(function(_, i){ return i; });
-    var TILT = [0, -4, 3.5, -2.5, 5], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = true;
+    var TILT = [0, 4, -3.5, 2.5, -5], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = true;
     dots.innerHTML = cards.map(function(){ return '<i></i>'; }).join('');
     var pips = [].slice.call(dots.children);
     function layout(){
       order.forEach(function(ci, k){
         var c = cards[ci], t = TILT[k % TILT.length];
         c.style.zIndex = cards.length - k;
-        c.style.transform = k === 0 ? 'none' : 'translate(' + (k * 10) + 'px,' + (-k * 8) + 'px) rotate(' + t + 'deg) scale(' + (1 - k * .03) + ')';
+        c.style.transform = k === 0 ? 'none' : 'translate(' + (k * (innerWidth < 760 ? 5 : 12)) + '%,' + (-k * (cards[ci].classList.contains('st-wide') ? 24 : 10)) + '%) rotate(' + t + 'deg) scale(' + (1 - k * .04) + ')';
         c.style.opacity = k > 3 ? 0 : 1;
         c.classList.toggle('top', k === 0);
         c.setAttribute('aria-hidden', k === 0 ? 'false' : 'true');

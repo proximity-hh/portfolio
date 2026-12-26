@@ -1322,3 +1322,7 @@ html[data-theme="night"] .cp{ background:rgba(19,17,27,.97); }
 .st-dots i.on{ background:#B3261E; }
 .st-hint{ margin-left:auto; font-size:var(--t-meta); color:var(--ink-3); }
 @media (prefers-reduced-motion: reduce){ .st-card{ transition:none; } }
+.st-card.st-wide{ inset:auto 0; top:50%; aspect-ratio:16/9; margin-top:-28.125%; background:#000; }
+.st-wide video{ object-fit:contain; }
+.st-tag{ position:absolute; left:12px; bottom:12px; padding:4px 10px; border-radius:999px; background:rgba(20,16,14,.62); color:#F7F2E8; font-size:var(--t-meta); line-height:1.4; pointer-events:none; }
+.ab2-stack{ padding-top:clamp(24px,4vw,56px); }
