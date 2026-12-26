@@ -281,3 +281,68 @@
   });
   addEventListener('pageshow', function(){ document.documentElement.classList.remove('leaving'); });
 })();
+
+/* Hanging things swing: lanterns on strings, the About photo, the tool tags.
+   A pointer moving past one pushes it the way the pointer is going; it then
+   settles like a pendulum. Nothing moves while the pointer is still. */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = [], running = false, last = null, lastT = 0;
+  function collect(){
+    items = [].slice.call(document.querySelectorAll('svg .ln, [data-swing]')).filter(function(el){
+      return el.tagName.toLowerCase() !== 'g' || el.style.getPropertyValue('--ox');
+    }).map(function(el){
+      var svg = el.ownerSVGElement && el.tagName.toLowerCase() === 'g' ? el.ownerSVGElement : null;
+      return { el:el, svg:svg, ox:svg ? parseFloat(el.style.getPropertyValue('--ox')) : 0, oy:svg ? parseFloat(el.style.getPropertyValue('--oy')) : 0,
+        f:parseFloat(el.getAttribute('data-swing')) || 1, a:0, v:0 };
+    });
+  }
+  // pivot (where it hangs from) and body centre, in screen pixels
+  function geo(it){
+    if (it.svg){
+      var m = it.svg.getScreenCTM(); if (!m) return null;
+      var px = m.a * it.ox + m.c * it.oy + m.e, py = m.b * it.ox + m.d * it.oy + m.f, s = m.d || 1;
+      var r = it.el.getBoundingClientRect();
+      return { px:px, py:py, bx:r.left + r.width / 2, by:r.top + r.height * .6, len:Math.max(20, r.top + r.height * .6 - py), r:Math.max(70, r.width * 1.2) };
+    }
+    var b = it.el.getBoundingClientRect(), o = getComputedStyle(it.el).transformOrigin.split(' ');
+    var px = b.left + b.width / 2, py = b.top + (parseFloat(o[1]) || 0);
+    // a long-stringed lantern: the body is at the bottom
+    var by = it.el.classList.contains('h2-lan') ? b.bottom - 30 : b.top + b.height / 2;
+    return { px:px, py:py, bx:px, by:by, len:Math.max(24, by - py), r:Math.max(90, Math.min(260, Math.hypot(b.width, b.height) * .6)) };
+  }
+  function push(x, y, vx){
+    items.forEach(function(it){
+      var g = geo(it); if (!g || g.by < -100 || g.py > innerHeight + 100) return;
+      var d = Math.hypot(x - g.bx, y - g.by); if (d > g.r) return;
+      var k = 1 - d / g.r;
+      it.v += vx * k * k * 260 * it.f * Math.min(1.6, 60 / g.len + .4);
+      it.len = g.len;
+    });
+    if (!running){ running = true; lastT = performance.now(); requestAnimationFrame(step); }
+  }
+  function step(t){
+    var dt = Math.min(.033, (t - lastT) / 1000); lastT = t; var busy = false;
+    items.forEach(function(it){
+      if (it.a === 0 && it.v === 0) return;
+      var k = Math.max(7, Math.min(60, 2400 / (it.len || 60))), c = 1.6 + Math.sqrt(k) * .18;
+      it.v += (-k * it.a - c * it.v) * dt; it.a += it.v * dt;
+      var lim = 16 * Math.min(1, it.f + .2); if (it.a > lim){ it.a = lim; it.v *= -.3; } else if (it.a < -lim){ it.a = -lim; it.v *= -.3; }
+      if (Math.abs(it.a) < .02 && Math.abs(it.v) < .05){ it.a = 0; it.v = 0; }
+      else busy = true;
+      it.el.style.setProperty('--sw', it.a.toFixed(2) + 'deg');
+    });
+    if (busy) requestAnimationFrame(step); else running = false;
+  }
+  addEventListener('pointermove', function(e){
+    var t = performance.now();
+    if (last && t - last.t < 120){ var vx = (e.clientX - last.x) / Math.max(8, t - last.t); push(e.clientX, e.clientY, Math.max(-3, Math.min(3, vx))); }
+    last = { x:e.clientX, y:e.clientY, t:t };
+  }, { passive:true });
+  // a nudge on scroll, so phones see it too
+  var sy = scrollY; addEventListener('scroll', function(){ var d = scrollY - sy; sy = scrollY;
+    items.forEach(function(it, i){ it.v += Math.max(-30, Math.min(30, d)) * .12 * (it.f || 1) * (i % 2 ? 1 : -1); });
+    if (!running){ running = true; lastT = performance.now(); requestAnimationFrame(step); } }, { passive:true });
+  collect();
+  window.hhSwingCollect = collect;
+})();

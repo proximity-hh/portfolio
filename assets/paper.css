@@ -1246,3 +1246,24 @@ html[data-theme="night"] .cp{ background:rgba(19,17,27,.88); }
   .pl-card{ grid-template-columns:1fr; padding:0 24px 24px; gap:16px; }
   .pl-lans{ height:72px; }
 }
+
+/* ============================================================
+   v6: hanging things swing when the pointer passes them
+   (no idle sway: they rest until something moves near them)
+   ============================================================ */
+.lanterns .ln, .strand .ln, .jf .ln{ transform-box:view-box; transform-origin:var(--ox) var(--oy);
+  animation:lnFade 700ms var(--pe) both; animation-delay:calc(var(--i,0) * 70ms); transform:rotate(var(--sw,0deg)); }
+[data-swing]{ transform-origin:50% 0; transform:rotate(var(--sw,0deg)); }
+.h2-lan[data-swing]{ transform:translateX(var(--tx,0)) rotate(var(--sw,0deg)); }
+
+/* About: the photo hangs from a pin, the tools hang from wires like tags */
+.ab2-hang{ position:relative; margin-top:28px !important; transform-origin:50% -28px; }
+.ab2-hang::before{ content:""; position:absolute; left:50%; top:-28px; width:1px; height:28px; background:var(--rule-2); }
+.ab2-hang::after{ content:""; position:absolute; left:50%; top:-32px; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:#B3261E; box-shadow:0 0 0 2px var(--paper); }
+.ab2-hang img{ box-shadow:0 18px 32px -22px rgba(28,20,17,.5); }
+.chips2.hung{ --row:56px; gap:12px 10px; padding-top:0; background:repeating-linear-gradient(to bottom, var(--rule-2) 0 1px, transparent 1px var(--row)); }
+.chips2.hung li{ position:relative; margin-top:10px; transform-origin:50% -10px; transition:background 200ms var(--pe), color 200ms var(--pe); }
+.chips2.hung li::before{ content:""; position:absolute; left:50%; top:-11px; width:1px; height:10px; background:var(--rule-2); }
+.chips2.hung li:hover{ background:#B3261E; color:#FBF4E6; border-color:#B3261E; }
+.tl li::before{ transition:background 240ms var(--pe), box-shadow 240ms var(--pe); }
+.tl li:hover::before{ background:var(--gold); box-shadow:0 0 0 5px rgba(233,162,59,.25); }
