@@ -21,7 +21,13 @@
     sign:'#B3261E', signTx:'#FBF4E6', lan:'#D63A26', lanHi:'#E8553F', cap:'#3A2620', tas:'#E9A23B', str:'rgba(28,20,17,.5)', plant:'#6F8C5A', pot:'#8C5E48',
     ppl:'#5A666E', ppl2:'#7A6A62', goods:['#B3261E','#D9A441','#5E7F8C','#E6DED2'], lit:false, frame:'#3A2620', panelGlow:'rgba(28,20,17,.25)',
     wood:'#9A6A48', woodL:'rgba(60,35,20,.35)', stone:'#C9CCCB', stoneL:'rgba(90,95,100,.35)', streak:'rgba(70,80,85,.12)', curb:'#9C968D', gutter:'#8A847B', moss:'#7C9466', stain:'rgba(70,64,58,.16)', grate:'#6E6A64',
-    pipe:'#7D8A90', ac:'#D9DDDE', acL:'rgba(60,70,75,.45)', vine:'#5F8050', vine2:'#7FA068', lamp:null, plaque:'#6A4FA3', plaqueTx:'#F4EEFA', banner:'#C8372A', bannerTx:'#FBF4E6', corr:'rgba(60,80,90,.35)' };
+    pipe:'#7D8A90', ac:'#D9DDDE', acL:'rgba(60,70,75,.45)', vine:'#5F8050', vine2:'#7FA068', lamp:null, plaque:'#6A4FA3', plaqueTx:'#F4EEFA', banner:'#C8372A', bannerTx:'#FBF4E6', corr:'rgba(60,80,90,.35)',
+    mats:{ wood:['#9A6A48','#B07E55','#8A5A3C','#A87450','#7E553A'], plaster:['#B6C1C7','#D9CDB8','#E8E2D6','#9FB8B5','#C9B7A0'], stone:['#C9CCCB','#B8B4AA','#D2CCC0','#A9AFB2','#C4BEB2'],
+      brick:['#A8503E','#B5624A','#94473A','#A35A48','#8C4234'], tile:['#E9E7E1','#DDE2E2','#F0ECE2','#D6DCDC','#E4DED2'] },
+    matL:{ wood:'rgba(60,35,20,.35)', plaster:'rgba(70,80,85,.12)', stone:'rgba(90,95,100,.35)', brick:'rgba(240,225,210,.45)', tile:'rgba(120,125,125,.35)' },
+    stripes:[['#E2701F','#2F5D3A'],['#C8372A','#F1E6D2'],['#2E6E8E','#F1E6D2']], shutter:'#A7ACAE', shutterL:'rgba(60,65,70,.35)',
+    posters:[['#7A3B1C','#E8B36A'],['#1F3E6B','#E2C35A'],['#5B2A6E','#F0A3C0'],['#25553F','#E9D27A']], neonBg:'#141210', neonTx:'#F3D046', fluo:null,
+    moped:['#ECE8E0','#9CC9BE','#C8372A','#3B4A55'], bike:'#2E3A40', bench:'#C9924E', benchL:'#8A5A30', crate:'#B57A44', fruit:'#E88A2A', menu:'#F2D04A', menuL:'rgba(60,40,10,.5)', ext:'#C8261E', tyre:'#1E2224', chrome:'#B9C0C4', umbrella:'#C8372A' };
   var NIGHT = { skyT:'#0D1226', skyB:'#3B3456', glow:'rgba(242,150,90,.22)', hill2:'#262D48', hill:'#1C2238', sea:'#2A3658', seaL:'rgba(242,178,74,.35)', far:'#2A2740', farWin:'#F2B24A', star:'#F4EAD8',
     step:'#3E2C24', riser:'#33241D', nose:'rgba(255,190,120,.32)', joint:'rgba(0,0,0,.25)', path:'rgba(255,170,90,.10)', rail:'#120C0A',
     front:'#24170F', wall:'#33221A', plinth:'#2A1C16', roof:'#150E0C', eave:'#0A0605', tile:'rgba(0,0,0,.4)', beam:'#1A100C',
@@ -29,21 +35,30 @@
     sign:'#C2331F', signTx:'#FFE1A0', lan:'#F29A4A', lanHi:'#FFE1B0', cap:'#6E1A13', tas:'#F2B24A', str:'rgba(244,234,216,.4)', plant:'#2F3A22', pot:'#3A2218',
     ppl:'#120C10', ppl2:'#1E1418', goods:['#C2331F','#FFE1A0','#7A4A2A','#F7D9A8'], lit:true, frame:'#6E1A13', panelGlow:'rgba(255,160,80,.45)',
     wood:'#3E2618', woodL:'rgba(0,0,0,.35)', stone:'#3A3230', stoneL:'rgba(0,0,0,.35)', streak:'rgba(0,0,0,.18)', curb:'#4A362C', gutter:'#2A1E18', moss:'#2E3A24', stain:'rgba(0,0,0,.18)', grate:'#1E1612',
-    pipe:'#1E1410', ac:'#4A3C34', acL:'rgba(0,0,0,.4)', vine:'#25301C', vine2:'#34422A', lamp:'#FFD79A', plaque:'#4E3A86', plaqueTx:'#F2E6FF', banner:'#B02A1E', bannerTx:'#FFE1A0', corr:'rgba(0,0,0,.35)' };
+    pipe:'#1E1410', ac:'#4A3C34', acL:'rgba(0,0,0,.4)', vine:'#25301C', vine2:'#34422A', lamp:'#FFD79A', plaque:'#4E3A86', plaqueTx:'#F2E6FF', banner:'#B02A1E', bannerTx:'#FFE1A0', corr:'rgba(0,0,0,.35)',
+    mats:{ wood:['#3E2618','#4A2E1C','#352014','#452A1A','#30201A'], plaster:['#33221A','#3A2C24','#2E2A2C','#283234','#3A2E26'], stone:['#3A3230','#353030','#403634','#2E2E30','#3C3430'],
+      brick:['#4A2018','#55281C','#421C16','#4E2A20','#3E1A14'], tile:['#4A4440','#3E4040','#504840','#3A3E3E','#48423C'] },
+    matL:{ wood:'rgba(0,0,0,.35)', plaster:'rgba(0,0,0,.18)', stone:'rgba(0,0,0,.35)', brick:'rgba(0,0,0,.4)', tile:'rgba(0,0,0,.35)' },
+    stripes:[['#B8561A','#1E3A26'],['#9E2A20','#6A5A48'],['#1E4A60','#6A5A48']], shutter:'#4A4C4E', shutterL:'rgba(0,0,0,.4)',
+    posters:[['#5A2A12','#F2B860'],['#16304F','#F0D060'],['#4A2060','#F4A8C8'],['#1A4030','#F0DA80']], neonBg:'#0E0C0A', neonTx:'#FFE04A', fluo:'#FFF6D8',
+    moped:['#BDB8B0','#6E968E','#A02A20','#2A343C'], bike:'#0E1214', bench:'#8A5A2E', benchL:'#4A2E16', crate:'#6E4626', fruit:'#F29A3A', menu:'#E8C040', menuL:'rgba(40,20,0,.55)', ext:'#B0201A', tyre:'#0A0C0E', chrome:'#7C8488', umbrella:'#A02A20' };
   var C = DAY;
   function theme(){ C = document.documentElement.getAttribute('data-theme') === 'night' ? NIGHT : DAY; dirty = true; }
 
   // ---------- the world ----------
   var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
   var SLOPE = .3, STEP = .34, EYE = 1.55, HALF = 1.5, D = 4.2, Z0 = 5;
-  function G(z){ return SLOPE * Math.floor(z / STEP) * STEP; }           // stepped ground
-  function Gs(z){ return SLOPE * z; }                                    // smooth, for the camera
+  // the stairs drop one step at a time, except on flat landings just past each design
+  var gTab = [0];
+  function landing(z){ if (z < Z0) return false; var r = (z - Z0) % D; return r > .9 && r < 2.3; }
+  function G(z){ var k = Math.max(0, Math.floor(z / STEP)); while (gTab.length <= k + 1){ var n = gTab.length - 1; gTab.push(gTab[n] + (landing(n * STEP) ? 0 : SLOPE * STEP)); } return gTab[k]; }
+  function Gs(z){ var k = Math.max(0, Math.floor(z / STEP)), f = z / STEP - k; G(z + STEP); return gTab[k] + (gTab[k + 1] - gTab[k]) * f; }
   var LEN = Z0 + N * D + 24;
   var objs = [];                                                          // {z, draw(ctx)} drawn far to near
   var SIGNS = ['九份','茶','芋圓','老街','茶樓','酥','阿妹','豆花'];
   // steps
   for (var z = 0; z < LEN; z += STEP){
-    var st = { t:'step', z:z, z1:z + STEP, joints:[], stains:[], grate:rnd() < .06, mossL:rnd() < .5, mossR:rnd() < .5, fern:rnd() < .12 ? (rnd() < .5 ? -1 : 1) : 0 };
+    var st = { t:'step', z:z, z1:z + STEP, flat:landing(z), joints:[], stains:[], grate:rnd() < .06, mossL:rnd() < .5, mossR:rnd() < .5, fern:rnd() < .12 ? (rnd() < .5 ? -1 : 1) : 0 };
     var off = rnd() * .5; for (var jx = -HALF + .35 + off; jx < HALF - .2; jx += .5 + rnd() * .35) st.joints.push(jx);
     for (var si = 0; si < 2; si++) if (rnd() < .5) st.stains.push([(rnd() - .5) * 2.4, rnd() * .6, .15 + rnd() * .3]);
     objs.push(st);
@@ -60,7 +75,14 @@
       for (var bi = 0; bi < bays; bi++) for (var sh = 0; sh < 3; sh++) for (var g = 0; g < 3; g++) b.goods.push(rnd() < .8 ? 1 + ((rnd() * 4) | 0) : 0);
       b.bays = bays;
       for (var q = z + .15; q < z + L - .1; q += .3) b.plants.push(rnd() < .6 ? q : null);
-      var mr = rnd(); b.mat = mr < .4 ? 'wood' : mr < .7 ? 'plaster' : 'stone';
+      var mr = rnd(); b.mat = ['wood','plaster','stone','brick','tile','wood','brick'][(mr * 7) | 0];
+      b.tint = (rnd() * 5) | 0;                                   // which wall colour from the material's set
+      var sr = rnd(); b.shop = sr < .34 ? 'shelves' : sr < .52 ? 'shutter' : sr < .68 ? 'poster' : sr < .86 ? 'stall' : 'cafe';
+      b.awn = rnd() < .35 ? 'stripe' : rnd() < .5 ? 'corr' : 'plain';
+      b.stripeA = (rnd() * 3) | 0;
+      b.neon = rnd() < .22 ? ['鬼怪傳說','九份老街','茶館','芋圓'][(rnd() * 4) | 0] : null;
+      b.posterHue = (rnd() * 4) | 0;
+      b.strip = rnd() < .6;
       b.pipe = rnd() < .45 ? z + .08 + rnd() * (L - .16) : null;
       b.ac = rnd() < .35 ? z + .2 + rnd() * (L - .5) : null;
       b.vine = rnd() < .55; b.vineSeed = rnd() * 9;
@@ -80,11 +102,21 @@
     objs.push({ t:'wire', z:za, z1:zb, h:-3.1 });
     for (var k = 1; k <= 5; k++){ var tt = k / 6; objs.push({ t:'lan', z:za + (zb - za) * tt, X:-HALF + 2 * HALF * tt, Y:-3.1 + .45 * tt * (1 - tt) * 4 * .3, base:za, r:.14, ch:'九', ph:rnd() * 6, wire:true }); }
   }
-  // people on the stairs
-  for (var p = 0; p < N + 4; p++){ var zp = 3 + rnd() * (LEN - 6); objs.push({ t:'ppl', z:zp, X:(rnd() - .5) * 2.1, alt:rnd() < .5, h:1.5 + rnd() * .3 }); }
+  // street life on the landings and along the walls: mopeds, bicycles, benches, plants, crates, menu boards
+  for (var li = -1; li < N + 3; li++){
+    var lz = Z0 + li * D + 1.0;
+    [-1, 1].forEach(function(sg){
+      var kinds = ['moped','moped','bike','bench','umbrella'], zz = lz + .1;
+      for (var q = 0; q < 2; q++){ var kd = kinds[(rnd() * kinds.length) | 0]; objs.push({ t:'prop', k:kd, z:zz, X:sg * (HALF - .42), s:sg, c:(rnd() * 4) | 0 }); zz += .55 + rnd() * .2; }
+    });
+  }
+  for (var pz2 = 2; pz2 < LEN - 2; pz2 += .9 + rnd() * 1.4){
+    var sg2 = rnd() < .5 ? -1 : 1, kd2 = ['plant','crate','menu','ext','plant'][(rnd() * 5) | 0];
+    if (!landing(pz2)) objs.push({ t:'prop', k:kd2, z:pz2, X:sg2 * (HALF - .3), s:sg2, c:(rnd() * 4) | 0 });
+  }
   // the designs, hung over the steps
   var panels = items.map(function(it, i){
-    var o = { t:'panel', i:i, z:Z0 + i * D, it:it, w:it.ar >= 2.2 ? 2.7 : 2.3 };
+    var o = { t:'panel', i:i, z:Z0 + i * D, it:it, w:it.ar >= 2.2 ? 2.2 : 1.9 };
     o.h = o.w / it.ar;
     if (it.vid){ var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.src = it.vid; v.poster = it.img; o.vid = v; }
     var im = new Image(); im.decoding = 'async'; im.src = it.img; im.onload = function(){ dirty = true; }; o.img = im;
@@ -100,7 +132,7 @@
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     F = Math.max(W * .34, H * .44); VX = W / 2; VY = H * .46;
     // viewing distance per design so each fills most of the screen at its landing
-    dv = panels.map(function(o){ var tw = Math.min(W * .66, H * .6 * o.it.ar, 1100); return o.w * F / tw; });
+    dv = panels.map(function(o){ var tw = Math.min(W < 760 ? W * .8 : W * .5, H * .52 * o.it.ar, 900); /* leaves the shops visible on both sides */ return o.w * F / tw; });
     dirty = true;
   }
   // scroll -> walk: lingers under each design, then moves on to the next
@@ -116,6 +148,7 @@
   function quad(a, b, c, d, col){ if (!col) return; cx.fillStyle = col; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.lineTo(c[0], c[1]); cx.lineTo(d[0], d[1]); cx.closePath(); cx.fill(); }
   function seg(a, b, col, w){ cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); }
 
+  var lastNear = -1, nearSince = 0, panelIn = 1;
   var NEAR = .25, FAR = 18, sway = 0, swayV = 0, lastP = 0, hit = null, dirty = true;
 
   function sky(){
@@ -162,10 +195,17 @@
     var lw = function(v){ return Math.max(.5, v / d0); };
     // front face (only when the building's near end is in view)
     if (o.z >= zc + NEAR) quad(P(X, base + 4, o.z), P(Xo, base + 4, o.z), P(Xo, roof, o.z), P(X, roof, o.z), C.front);
-    quad(P(X, G(z0) + .05, z0), P(X, roof, z0), P(X, roof, z1), P(X, G(z1) + .05, z1), o.mat === 'wood' ? C.wood : o.mat === 'stone' ? C.stone : C.wall);
-    if (d0 < 11){
+    quad(P(X, G(z0) + .05, z0), P(X, roof, z0), P(X, roof, z1), P(X, G(z1) + .05, z1), C.mats[o.mat][o.tint]);
+    var ML = C.matL[o.mat];
+    if (d0 < 11 && o.mat === 'brick'){       // brick courses
+      var rw = 0; for (var yb = base - 2.1; yb > roof + .2; yb -= .12, rw++){ seg(P(X, yb, z0), P(X, yb, z1), ML, Math.max(.3, .8 / d0));
+        if (d0 < 6) for (var zb2 = o.z + (rw % 2 ? .12 : 0); zb2 < o.z1; zb2 += .24) if (zb2 > zc + NEAR) seg(P(X, yb, zb2), P(X, yb - .12, zb2), ML, Math.max(.3, .7 / (zb2 - zc))); } }
+    else if (d0 < 11 && o.mat === 'tile'){   // small white wall tiles
+      for (var yt = base - 2.1; yt > roof + .2; yt -= .1) seg(P(X, yt, z0), P(X, yt, z1), ML, Math.max(.3, .6 / d0));
+      if (d0 < 6) for (var zt = Math.max(o.z, zc + NEAR); zt < o.z1; zt += .1) seg(P(X, roof + .2, zt), P(X, base - 2.1, zt), ML, Math.max(.3, .6 / (zt - zc))); }
+    if (d0 < 11 && o.mat !== 'brick' && o.mat !== 'tile'){
       if (o.mat === 'wood'){            // clapboard siding
-        for (var yy = base - 2.1; yy > roof + .2; yy -= .16) seg(P(X, yy, z0), P(X, yy, z1), C.woodL, Math.max(.4, 1.1 / d0));
+        for (var yy = base - 2.1; yy > roof + .2; yy -= .16) seg(P(X, yy, z0), P(X, yy, z1), ML, Math.max(.4, 1.1 / d0));
       } else if (o.mat === 'stone'){    // laid blocks
         var row = 0;
         for (var ys = base - 2.1; ys > roof + .25; ys -= .28, row++){
@@ -228,31 +268,68 @@
       var bfs = Math.min(Math.abs(c1[0] - c0[0]) * .7, (c3[1] - c0[1]) / o.banner.length * .75);
       if (bfs > 5){ cx.fillStyle = C.bannerTx; cx.font = bfs.toFixed(1) + 'px ' + TC; cx.textAlign = 'center'; cx.textBaseline = 'middle';
         for (var bc = 0; bc < o.banner.length; bc++) cx.fillText(o.banner[bc], (c0[0] + c1[0]) / 2, c0[1] + (c3[1] - c0[1]) * (bc + .55) / o.banner.length); } } cx.globalAlpha = gb; }
-    // shopfront with shelves of goods
+    // shopfront: shelves, a rolled-down shutter, a big poster, a fruit stall or a café
     var top = base - 1.75, a0 = Math.max(o.z + .06, zc + NEAR), a1 = o.z1 - .06;
     if (a1 > a0){
-      quad(P(X, G(a0), a0), P(X, top, a0), P(X, top, a1), P(X, G(a1), a1), C.shop);
+      var ty = o.shop, la = Math.max(.4, 1 / (a0 - zc));
       quad(P(X, base, a0), P(X, G(a0) + .05, a0), P(X, G(a1) + .05, a1), P(X, base, a1), C.plinth);
-      var bays = o.bays, gi = 0;
-      for (var bi = 0; bi < bays; bi++){
-        var b0 = o.z + .06 + bi * (L - .12) / bays, b1 = b0 + (L - .12) / bays;
-        if (b1 < zc + NEAR){ gi += 9; continue; }
-        var bb0 = Math.max(b0, zc + NEAR);
-        if (b0 >= zc + NEAR) seg(P(X, base, b0), P(X, top, b0), C.lintel, Math.max(.6, 6 / (b0 - zc)));
-        [base - 1.35, base - .9, base - .45].forEach(function(yy){
-          seg(P(X, yy, bb0), P(X, yy, b1), C.shelf, Math.max(.5, 3 / (bb0 - zc)));
-          for (var g = 0; g < 3; g++, gi++){
-            var gz = b0 + (g + .3) * (b1 - b0) / 3.4, gw = (b1 - b0) / 5;
-            if (!o.goods[gi] || gz < zc + NEAR) continue;
-            quad(P(X, yy, gz), P(X, yy - .22, gz), P(X, yy - .22, gz + gw), P(X, yy, gz + gw), C.goods[o.goods[gi] - 1]);
-          }
-        });
+      if (ty === 'shutter'){
+        quad(P(X, base, a0), P(X, top, a0), P(X, top, a1), P(X, base, a1), C.shutter);
+        if (a0 - zc < 9) for (var sy = top + .06; sy < base; sy += .07) seg(P(X, sy, a0), P(X, sy, a1), C.shutterL, Math.max(.3, .8 / (a0 - zc)));
+      } else if (ty === 'poster'){
+        var pc3 = C.posters[o.posterHue];
+        quad(P(X, base, a0), P(X, top, a0), P(X, top, a1), P(X, base, a1), pc3[0]);
+        // a bold product shot and a headline band
+        var pz = a0 + (a1 - a0) * .25, pz2 = a0 + (a1 - a0) * .75;
+        quad(P(X, base - .35, pz), P(X, base - 1.15, pz), P(X, base - 1.15, pz2), P(X, base - .35, pz2), pc3[1]);
+        quad(P(X, top + .08, a0 + .05), P(X, top + .3, a0 + .05), P(X, top + .3, a1 - .05), P(X, top + .08, a1 - .05), 'rgba(255,255,255,.85)');
+        if (a0 - zc < 6){ var hm = P(X, top + .19, (a0 + a1) / 2), hfs = .16 * F / ((a0 + a1) / 2 - zc);
+          if (hfs > 6){ cx.fillStyle = pc3[0]; cx.font = hfs.toFixed(1) + 'px ' + TC; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('研磨咖啡', hm[0], hm[1]); } }
+      } else {
+        quad(P(X, G(a0), a0), P(X, top, a0), P(X, top, a1), P(X, G(a1), a1), C.shop);
+        var bays = o.bays, gi = 0;
+        for (var bi = 0; bi < bays; bi++){
+          var b0 = o.z + .06 + bi * (L - .12) / bays, b1 = b0 + (L - .12) / bays;
+          if (b1 < zc + NEAR){ gi += 9; continue; }
+          var bb0 = Math.max(b0, zc + NEAR);
+          if (b0 >= zc + NEAR) seg(P(X, base, b0), P(X, top, b0), C.lintel, Math.max(.6, 6 / (b0 - zc)));
+          var rows = ty === 'stall' ? [base - .5] : ty === 'cafe' ? [base - 1.2] : [base - 1.35, base - .9, base - .45];
+          rows.forEach(function(yy){
+            seg(P(X, yy, bb0), P(X, yy, b1), C.shelf, Math.max(.5, 3 / (bb0 - zc)));
+            for (var g = 0; g < 3; g++, gi++){
+              var gz = b0 + (g + .3) * (b1 - b0) / 3.4, gw = (b1 - b0) / 5;
+              if (!o.goods[gi] || gz < zc + NEAR) continue;
+              if (ty === 'stall'){ var fc2 = P(X - o.s * .05, yy - .1, gz + gw / 2), fr2 = .07 * F / (gz - zc); cx.fillStyle = C.goods[o.goods[gi] - 1]; for (var fk = 0; fk < 3; fk++){ cx.beginPath(); cx.arc(fc2[0] + (fk - 1) * fr2 * 1.1, fc2[1], fr2 * .7, 0, 7); cx.fill(); } }
+              else quad(P(X, yy, gz), P(X, yy - .22, gz), P(X, yy - .22, gz + gw), P(X, yy, gz + gw), C.goods[o.goods[gi] - 1]);
+            }
+          });
+          gi += 9 - rows.length * 3;
+        }
+        quad(P(X, base, a0), P(X, base - .4, a0), P(X, base - .4, a1), P(X, base, a1), ty === 'stall' ? C.crate : C.counter);
+        if (ty === 'cafe' && a0 - zc < 7){       // a coffee menu chalkboard beside the door
+          var mz = a0 + .1; quad(P(X, base - .2, mz), P(X, base - .95, mz), P(X, base - .95, mz + .28), P(X, base - .2, mz + .28), '#2A2E2A');
+          for (var ml = 0; ml < 4; ml++) seg(P(X, base - .85 + ml * .16, mz + .04), P(X, base - .85 + ml * .16, mz + .22), 'rgba(240,235,220,.6)', Math.max(.4, 1 / (mz - zc))); }
       }
-      quad(P(X, base, a0), P(X, base - .4, a0), P(X, base - .4, a1), P(X, base, a1), C.counter);
+      // a fluorescent strip under the awning, lit at night
+      if (C.fluo && o.strip) seg(P(X - o.s * .02, top + .02, a0), P(X - o.s * .02, top + .02, a1), C.fluo, Math.max(.8, 4 / (a0 - zc)));
     }
     quad(P(X, top, z0), P(X, top - .18, z0), P(X, top - .18, z1), P(X, top, z1), C.lintel);
     quad(P(X, top - .13, z0), P(X - o.s * .52, top + .13, z0), P(X - o.s * .52, top + .13, z1), P(X, top - .13, z1), C.awn);
-    if (o.corr && d0 < 9) for (var cz = Math.max(o.z, zc + NEAR); cz < o.z1; cz += .08) seg(P(X, top - .13, cz), P(X - o.s * .52, top + .13, cz), C.corr, Math.max(.4, 1 / (cz - zc)));
+    if (o.awn === 'stripe'){ var sc = C.stripes[o.stripeA], si2 = 0;
+      for (var sz2 = o.z; sz2 < o.z1; sz2 += .14, si2++){ var s0 = Math.max(sz2, zc + NEAR), s1 = Math.min(o.z1, sz2 + .14); if (s1 <= s0) continue;
+        quad(P(X, top - .13, s0), P(X - o.s * .52, top + .13, s0), P(X - o.s * .52, top + .13, s1), P(X, top - .13, s1), sc[si2 % 2]); }
+      // scalloped valance
+      quad(P(X - o.s * .52, top + .13, z0), P(X - o.s * .52, top + .26, z0), P(X - o.s * .52, top + .26, z1), P(X - o.s * .52, top + .13, z1), sc[0]); }
+    else if (o.awn === 'corr' && d0 < 9) for (var cz = Math.max(o.z, zc + NEAR); cz < o.z1; cz += .08) seg(P(X, top - .13, cz), P(X - o.s * .52, top + .13, cz), C.corr, Math.max(.4, 1 / (cz - zc)));
+    // a lit vertical sign, black with yellow characters
+    if (o.neon){ var nz = o.z + .15, gn = cx.globalAlpha; cx.globalAlpha = gn * nearA(nz);
+      if (cx.globalAlpha > .01 && nz > zc + NEAR){ var Xn = X - o.s * .05, n0 = P(Xn, base - 3.6, nz), n1 = P(Xn, base - 1.95, nz), n2 = P(Xn - o.s * .36, base - 1.95, nz), n3 = P(Xn - o.s * .36, base - 3.6, nz);
+        if (C.fluo){ var ng = cx.createRadialGradient((n0[0] + n2[0]) / 2, (n0[1] + n1[1]) / 2, 0, (n0[0] + n2[0]) / 2, (n0[1] + n1[1]) / 2, Math.abs(n1[1] - n0[1]) * .8); ng.addColorStop(0, 'rgba(255,220,80,.25)'); ng.addColorStop(1, 'rgba(255,220,80,0)'); cx.fillStyle = ng; cx.fillRect(Math.min(n0[0], n2[0]) - 200, n0[1] - 100, Math.abs(n2[0] - n0[0]) + 400, Math.abs(n1[1] - n0[1]) + 200); }
+        quad(n0, n1, n2, n3, C.neonBg);
+        var nfs = Math.min(Math.abs(n2[0] - n0[0]) * .72, (n1[1] - n0[1]) / o.neon.length * .78);
+        if (nfs > 5){ cx.fillStyle = C.neonTx; cx.font = nfs.toFixed(1) + 'px ' + TC; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          for (var nc = 0; nc < o.neon.length; nc++) cx.fillText(o.neon[nc], (n0[0] + n2[0]) / 2, n0[1] + (n1[1] - n0[1]) * (nc + .55) / o.neon.length); } }
+      cx.globalAlpha = gn; }
     if (o.pot && o.z + .2 > zc + NEAR){ var pc = P(X - o.s * .18, base, o.z + .2), pr2 = .2 * F / (o.z + .2 - zc) / 2;
       cx.fillStyle = C.pot; cx.fillRect(pc[0] - pr2 * .6, pc[1] - pr2 * 1.1, pr2 * 1.2, pr2 * 1.1); cx.fillStyle = C.plant; cx.beginPath(); cx.ellipse(pc[0], pc[1] - pr2 * 1.6, pr2 * 1.1, pr2 * .9, 0, 0, 7); cx.fill(); }
     // vertical signboard
@@ -318,6 +395,60 @@
     cx.beginPath(); cx.roundRect ? cx.roundRect(f[0] - w / 2, f[1] - h + w * .8, w, h * .45, w * .3) : cx.rect(f[0] - w / 2, f[1] - h + w * .8, w, h * .45); cx.fill();
     cx.fillRect(f[0] - w * .4, f[1] - h * .48, w * .3, h * .48); cx.fillRect(f[0] + w * .1, f[1] - h * .48, w * .3, h * .48);
   }
+  function prop(o){
+    var d = o.z - zc; if (d < NEAR + .15) return;
+    var f = P(o.X, G(o.z), o.z), u = F / d;                 // u = pixels per world unit at this depth
+    var x = f[0], y = f[1], s = o.s;
+    function rr(px, py, w, h, r, col){ cx.fillStyle = col; cx.beginPath(); if (cx.roundRect) cx.roundRect(px, py, w, h, r); else cx.rect(px, py, w, h); cx.fill(); }
+    function circ(px, py, r, col, line){ cx.beginPath(); cx.arc(px, py, Math.max(.5, r), 0, 7); if (line){ cx.strokeStyle = col; cx.lineWidth = line; cx.stroke(); } else { cx.fillStyle = col; cx.fill(); } }
+    if (o.k === 'moped'){
+      // a scooter parked side-on against the wall, nose toward the stairs
+      var w = .95 * u, h = .62 * u, dir = -s, body = C.moped[o.c];
+      circ(x - dir * w * .34, y - h * .16, h * .16, C.tyre); circ(x + dir * w * .36, y - h * .16, h * .16, C.tyre);
+      circ(x - dir * w * .34, y - h * .16, h * .07, C.chrome); circ(x + dir * w * .36, y - h * .16, h * .07, C.chrome);
+      cx.fillStyle = body; cx.beginPath();
+      cx.moveTo(x - dir * w * .5, y - h * .32); cx.quadraticCurveTo(x - dir * w * .5, y - h * .62, x - dir * w * .2, y - h * .62);
+      cx.lineTo(x + dir * w * .05, y - h * .58); cx.lineTo(x + dir * w * .12, y - h * .3); cx.lineTo(x + dir * w * .3, y - h * .3);
+      cx.lineTo(x + dir * w * .36, y - h * .95); cx.lineTo(x + dir * w * .46, y - h * .95); cx.lineTo(x + dir * w * .46, y - h * .3); cx.lineTo(x + dir * w * .5, y - h * .26);
+      cx.lineTo(x - dir * w * .5, y - h * .24); cx.closePath(); cx.fill();
+      rr(Math.min(x - dir * w * .44, x - dir * w * .05), y - h * .72, w * .39, h * .1, h * .04, '#1E1A18');              // seat
+      seg([x + dir * w * .36, y - h * 1.0], [x + dir * w * .54, y - h * 1.02], C.chrome, Math.max(.6, u * .025));         // handlebar
+      circ(x + dir * w * .5, y - h * .82, h * .05, C.fluo ? '#FFF2C8' : '#F4F4EC');                                       // headlamp
+    } else if (o.k === 'bike'){
+      var bw2 = .9 * u, bh2 = .55 * u, r2 = bh2 * .3, l2 = Math.max(.6, u * .02), dir2 = -s;
+      var wa = [x - dir2 * bw2 * .32, y - r2], wb = [x + dir2 * bw2 * .32, y - r2];
+      circ(wa[0], wa[1], r2, C.bike, l2 * 1.4); circ(wb[0], wb[1], r2, C.bike, l2 * 1.4);
+      var pd = [x - dir2 * bw2 * .02, y - r2], st2 = [x - dir2 * bw2 * .1, y - bh2 * .82], hd = [x + dir2 * bw2 * .22, y - bh2 * .86];
+      cx.strokeStyle = C.umbrella; cx.lineWidth = l2 * 1.6; cx.beginPath(); cx.moveTo(wa[0], wa[1]); cx.lineTo(pd[0], pd[1]); cx.lineTo(st2[0], st2[1]); cx.lineTo(wa[0], wa[1]);
+      cx.moveTo(pd[0], pd[1]); cx.lineTo(hd[0], hd[1]); cx.lineTo(wb[0], wb[1]); cx.moveTo(st2[0], st2[1]); cx.lineTo(hd[0], hd[1]); cx.stroke();
+      seg([st2[0] - bw2 * .06, st2[1] - bh2 * .05], [st2[0] + bw2 * .06, st2[1] - bh2 * .05], C.bike, l2 * 2.5);
+      seg([hd[0], hd[1]], [hd[0] + dir2 * bw2 * .02, hd[1] - bh2 * .12], C.bike, l2); seg([hd[0] - bw2 * .06, hd[1] - bh2 * .12], [hd[0] + bw2 * .08, hd[1] - bh2 * .12], C.bike, l2 * 1.4);
+      // a basket of flowers on the front
+      rr(hd[0] + (dir2 > 0 ? 0 : -bw2 * .16), hd[1] - bh2 * .02, bw2 * .16, bh2 * .14, 2, C.crate); circ(hd[0] + dir2 * bw2 * .08, hd[1] - bh2 * .04, bh2 * .06, C.umbrella);
+    } else if (o.k === 'bench'){
+      var nw = 1.0 * u, nh = .48 * u;
+      rr(x - nw / 2, y - nh * .55, nw, nh * .12, 2, C.bench); rr(x - nw / 2, y - nh * .38, nw, nh * .1, 2, C.bench);
+      for (var bk = 0; bk < 5; bk++) rr(x - nw / 2 + bk * nw / 5 + nw * .02, y - nh, nw / 5 - nw * .04, nh * .42, 2, C.bench);
+      cx.fillStyle = C.benchL; cx.fillRect(x - nw * .44, y - nh * .3, nw * .06, nh * .3); cx.fillRect(x + nw * .38, y - nh * .3, nw * .06, nh * .3);
+    } else if (o.k === 'umbrella'){
+      // a red paper parasol leaning by a doorway
+      var uh = 1.1 * u, ur = .42 * u; seg([x, y], [x + s * ur * .1, y - uh], C.benchL, Math.max(.6, u * .025));
+      cx.fillStyle = C.umbrella; cx.beginPath(); cx.moveTo(x + s * ur * .1 - ur, y - uh + ur * .35); cx.quadraticCurveTo(x + s * ur * .1, y - uh - ur * .5, x + s * ur * .1 + ur, y - uh + ur * .35); cx.closePath(); cx.fill();
+      cx.strokeStyle = 'rgba(0,0,0,.25)'; cx.lineWidth = Math.max(.4, u * .01); for (var ub = -2; ub <= 2; ub++){ cx.beginPath(); cx.moveTo(x + s * ur * .1, y - uh - ur * .1); cx.lineTo(x + s * ur * .1 + ub * ur * .45, y - uh + ur * .33); cx.stroke(); }
+    } else if (o.k === 'plant'){
+      var pr3 = .22 * u; rr(x - pr3 * .7, y - pr3 * 1.1, pr3 * 1.4, pr3 * 1.1, pr3 * .2, C.pot);
+      cx.fillStyle = C.plant; for (var pl = 0; pl < 5; pl++){ cx.beginPath(); cx.ellipse(x + (pl - 2) * pr3 * .35, y - pr3 * (1.6 + (pl % 2) * .4), pr3 * .45, pr3 * .7, (pl - 2) * .35, 0, 7); cx.fill(); }
+    } else if (o.k === 'crate'){
+      var cw = .5 * u; rr(x - cw / 2, y - cw * .6, cw, cw * .6, 2, C.crate);
+      seg([x - cw / 2, y - cw * .3], [x + cw / 2, y - cw * .3], 'rgba(0,0,0,.25)', Math.max(.4, u * .01));
+      for (var fr4 = 0; fr4 < 4; fr4++) circ(x - cw * .36 + fr4 * cw * .24, y - cw * .66, cw * .12, C.fruit);
+    } else if (o.k === 'menu'){
+      var mw = .42 * u, mh = .7 * u; cx.fillStyle = C.menu; cx.beginPath(); cx.moveTo(x - mw / 2, y); cx.lineTo(x - mw * .4, y - mh); cx.lineTo(x + mw * .4, y - mh); cx.lineTo(x + mw / 2, y); cx.closePath(); cx.fill();
+      for (var mk = 0; mk < 5; mk++) seg([x - mw * .3, y - mh * .82 + mk * mh * .15], [x + mw * .3, y - mh * .82 + mk * mh * .15], C.menuL, Math.max(.4, u * .012));
+    } else if (o.k === 'ext'){
+      var ew = .13 * u, eh = .5 * u; rr(x - ew / 2, y - eh, ew, eh, ew * .4, C.ext); rr(x - ew * .3, y - eh * 1.12, ew * .6, eh * .14, 2, '#222');
+    }
+  }
   function panel(o){
     var d = o.z - zc; if (d < NEAR) return null;
     var a = Math.max(0, Math.min(1, (d - .35) / .45));               // fades as you walk under it
@@ -325,23 +456,23 @@
     var yC = Gs(o.z - dv[o.i]) - EYE;                               // eye level at its landing
     var tl = P(-o.w / 2, yC - o.h / 2, o.z), br = P(o.w / 2, yC + o.h / 2, o.z);
     var x = tl[0], y = tl[1], w = br[0] - tl[0], h = br[1] - tl[1];
-    cx.globalAlpha = a * fog(d);
+    cx.globalAlpha = a * fog(d) * panelIn;
     // wires up to the walls, a cap beam and two lanterns on it
     var wl = P(-HALF, yC - o.h / 2 - .9, o.z), wr = P(HALF, yC - o.h / 2 - .9, o.z);
     cx.strokeStyle = C.str; cx.lineWidth = Math.max(.6, 2 / d);
     cx.beginPath(); cx.moveTo(x + w * .08, y); cx.lineTo(wl[0], wl[1]); cx.moveTo(x + w * .92, y); cx.lineTo(wr[0], wr[1]); cx.stroke();
-    if (C.lit){ var gl = cx.createRadialGradient(x + w / 2, y + h / 2, 0, x + w / 2, y + h / 2, w * .75); gl.addColorStop(0, C.panelGlow); gl.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = gl; cx.fillRect(x - w * .3, y - h * .5, w * 1.6, h * 2); }
-    else { cx.fillStyle = C.panelGlow; cx.fillRect(x + w * .015, y + h * .03, w, h); }
     var fr = Math.max(2, w * .012);
-    cx.fillStyle = C.frame; cx.fillRect(x - fr, y - fr, w + fr * 2, h + fr * 2);
+    // a soft cast shadow instead of a glow, and two pools of lantern light on the top edge at night
+    cx.save(); cx.shadowColor = C.lit ? 'rgba(0,0,0,.55)' : 'rgba(28,20,17,.28)'; cx.shadowBlur = Math.max(6, w * .05); cx.shadowOffsetY = Math.max(4, h * .04);
+    cx.fillStyle = C.frame; cx.fillRect(x - fr, y - fr, w + fr * 2, h + fr * 2); cx.restore();
     cx.fillRect(x - fr * 3, y - fr * 4, w + fr * 6, fr * 3);
     var src = (o.vid && o.vid.readyState >= 2) ? o.vid : (o.img.complete && o.img.naturalWidth ? o.img : null);
     if (src){ try { cx.drawImage(src, x, y, w, h); } catch(e){} }
     else { cx.fillStyle = C.shop; cx.fillRect(x, y, w, h); }
-    if (C.lit){ var wash = cx.createLinearGradient(0, y + h, 0, y + h * .6); wash.addColorStop(0, 'rgba(255,150,60,.22)'); wash.addColorStop(1, 'rgba(255,150,60,0)'); cx.fillStyle = wash; cx.fillRect(x, y, w, h); }
+    if (C.lit){ [x + w * .06, x + w * .94].forEach(function(lx){ var lg2 = cx.createRadialGradient(lx, y, 0, lx, y, w * .22); lg2.addColorStop(0, 'rgba(255,190,110,.28)'); lg2.addColorStop(1, 'rgba(255,190,110,0)'); cx.fillStyle = lg2; cx.fillRect(lx - w * .22, y, w * .44, w * .22); }); }
     cx.globalAlpha = 1;
-    lantern({ X:-o.w / 2 + .1, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.1, ph:o.i }, d);
-    lantern({ X:o.w / 2 - .1, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.1, ph:o.i + 2 }, d);
+    lantern({ X:-o.w / 2 + .06, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i }, d);
+    lantern({ X:o.w / 2 - .06, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i + 2 }, d);
     return { x:x, y:y, w:w, h:h, i:o.i, d:d, a:a };
   }
   function fog(d){ return d > FAR - 5 ? Math.max(0, (FAR - d) / 5) : 1; }
@@ -349,7 +480,7 @@
   function draw(){
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     sky();
-    var rects = [];
+    var rects = [], later = [];
     for (var i = 0; i < objs.length; i++){
       var o = objs[i], d = (o.z1 || o.z) - zc;
       if (o.z - zc > FAR || d < NEAR) continue;
@@ -358,9 +489,15 @@
       else if (o.t === 'bld') building(o);
       else if (o.t === 'lan'){ if (o.z - zc > NEAR) lantern(o, o.z - zc); }
       else if (o.t === 'wire') wire(o);
-      else if (o.t === 'ppl') person(o);
-      else if (o.t === 'panel'){ var r = panel(o); if (r) rects.push(r); }
+      else if (o.t === 'prop') prop(o);
+      else if (o.t === 'panel') later.push(o);
     }
+    cx.globalAlpha = 1;
+    // only one design at a time: the next one shows up once the current one has passed
+    var near = null; later.forEach(function(o){ var dd = o.z - zc; if (dd > .35 && (!near || dd < near.z - zc)) near = o; });
+    if (near && near.i !== lastNear){ lastNear = near.i; nearSince = performance.now(); }
+    panelIn = near ? Math.min(1, (performance.now() - nearSince) / 450) : 1;
+    if (near){ var r = panel(near); if (r) rects.push(r); }
     cx.globalAlpha = 1;
     return rects;
   }
@@ -389,7 +526,9 @@
     if (near !== curI && showCap){ curI = near; var it = items[near];
       capN.textContent = String(near + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0'); capT.textContent = it.title; capK.innerHTML = it.kind; }
     cap.classList.toggle('on', showCap);
-    copy.classList.toggle('gone', p > .25); hint.classList.toggle('gone', p > .15);
+    var fade = Math.max(0, 1 - p / .3);
+    copy.style.opacity = fade.toFixed(3); copy.style.transform = 'translateY(' + (-(1 - fade) * 32).toFixed(1) + 'px)';
+    hint.style.opacity = Math.max(0, 1 - p / .15).toFixed(3);
     dots.forEach(function(a, i){ a.classList.toggle('cur', showCap && i === curI); a.classList.toggle('past', i < (showCap ? curI : Math.floor(p - .1))); });
     // play only the video you can see
     panels.forEach(function(o){ if (!o.vid) return; var dd = o.z - zc, on = dd > .4 && dd < 9 && !reduce && !dlg.open;
