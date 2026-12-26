@@ -1312,7 +1312,7 @@ html[data-theme="night"] .cp{ background:rgba(19,17,27,.97); }
   transition:transform 420ms var(--pe), opacity 300ms var(--pe); will-change:transform; }
 .st-card img, .st-card video{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
 .st-card:first-child img{ object-position:40% 30%; }
-.st-card.top{ cursor:grab; }
+.st-card.is-front{ cursor:grab; }
 .st-card.dragging{ transition:none; cursor:grabbing; }
 .st-ctl{ display:flex; align-items:center; gap:12px; }
 .st-ctl button{ width:32px; height:32px; display:grid; place-items:center; border:0; border-radius:50%; background:var(--paper-2); color:var(--ink-2); font:inherit; font-size:15px; cursor:pointer; transition:background 160ms var(--pe), color 160ms var(--pe); }
@@ -1327,10 +1327,17 @@ html[data-theme="night"] .cp{ background:rgba(19,17,27,.97); }
 .st-tag{ position:absolute; left:12px; bottom:12px; padding:4px 10px; border-radius:999px; background:rgba(20,16,14,.62); color:#F7F2E8; font-size:var(--t-meta); line-height:1.4; pointer-events:none; }
 .ab2-stack{ padding-top:clamp(24px,4vw,56px); }
 .st-vc{ position:absolute; right:10px; bottom:10px; display:flex; gap:8px; opacity:0; pointer-events:none; transition:opacity 200ms var(--pe); }
-.st-card.top .st-vc{ opacity:1; pointer-events:auto; }
+.st-card.is-front .st-vc{ opacity:1; pointer-events:auto; }
 .st-vc button{ width:36px; height:36px; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(20,16,14,.62); color:#F7F2E8; cursor:pointer; transition:background 160ms var(--pe); }
 .st-vc button:hover{ background:rgba(20,16,14,.85); }
 .st-vc svg{ width:18px; height:18px; }
 .st-snd .i-on{ display:none; } .st-snd[aria-pressed="true"] .i-on{ display:block; } .st-snd[aria-pressed="true"] .i-off{ display:none; }
 .st-card video:fullscreen{ object-fit:contain; background:#000; }
 .st-card.st-tall{ inset:0 auto; left:50%; width:56.25%; height:100%; margin-left:-28.125%; }   /* 3:4 photos stand upright inside the 4:3 stack */
+/* stack motion: cards glide on a soft curve with a touch of follow-through; hovering lifts the top one */
+.st-card{ transition:transform 560ms cubic-bezier(.22,1.15,.36,1), opacity 320ms var(--pe), box-shadow 300ms var(--pe); }
+.st-cards.dragging .st-card{ transition:none; }
+.st-card.is-front{ box-shadow:0 24px 40px -24px rgba(28,20,17,.6); }
+.ab2-stack.peek .st-card.is-front{ box-shadow:0 30px 48px -26px rgba(28,20,17,.65); }
+.ab2-stack.peek .st-card.is-front img, .ab2-stack.peek .st-card.is-front video{ transform:scale(1.015); }
+.st-card img, .st-card video{ transition:transform 400ms var(--pe); }
