@@ -495,7 +495,7 @@
     // a soft cast shadow instead of a glow, and two pools of lantern light on the top edge at night
     cx.save(); cx.shadowColor = C.lit ? 'rgba(0,0,0,.55)' : 'rgba(28,20,17,.28)'; cx.shadowBlur = Math.max(6, w * .05); cx.shadowOffsetY = Math.max(4, h * .04);
     cx.fillStyle = C.frame; cx.fillRect(x - fr, y - fr, w + fr * 2, h + fr * 2); cx.restore();
-    cx.fillRect(x - fr * 3, y - fr * 4, w + fr * 6, fr * 3);
+    var ext = w * .07; cx.fillRect(x - ext, y - fr * 4, w + ext * 2, fr * 3);   // the beam runs past the frame so its lanterns hang clear of the design
     }
     var src = (o.vid && o.vid.readyState >= 2 && o.vid.videoWidth) ? o.vid : (o.img.complete && o.img.naturalWidth ? o.img : null);
     if (o.slides.length){
@@ -514,8 +514,8 @@
     }
     if (C.lit){ [x + w * .06, x + w * .94].forEach(function(lx){ var lg2 = cx.createRadialGradient(lx, y, 0, lx, y, w * .22); lg2.addColorStop(0, 'rgba(255,190,110,.28)'); lg2.addColorStop(1, 'rgba(255,190,110,0)'); cx.fillStyle = lg2; cx.fillRect(lx - w * .22, y, w * .44, w * .22); }); }
     cx.globalAlpha = 1;
-    if (!mediaOnly) lantern({ X:-o.w / 2 + .06, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i }, d);
-    if (!mediaOnly) lantern({ X:o.w / 2 - .06, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i + 2 }, d);
+    if (!mediaOnly) lantern({ X:-o.w / 2 - o.w * .045, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i }, d);
+    if (!mediaOnly) lantern({ X:o.w / 2 + o.w * .045, Y:yC - o.h / 2 - .05 - G(o.z), base:o.z, z:o.z, r:.09, ph:o.i + 2 }, d);
     return { x:x, y:y, w:w, h:h, i:o.i, d:d, a:a };
   }
   function fog(d){ return d > FAR - 5 ? Math.max(0, (FAR - d) / 5) : 1; }

@@ -75,6 +75,7 @@ html[data-theme="night"] .dc-prog a{ background:rgba(244,234,216,.15); box-shado
 .lp-x:hover{ background:var(--paper-2); color:var(--ink); }
 .lp-x svg{ width:20px; height:20px; }
 .lp-body{ overflow-y:auto; overscroll-behavior:contain; padding:24px 24px 32px; display:flex; flex-direction:column; gap:20px; }
+.lp-body > *{ flex-shrink:0; }   /* pictures keep their full height instead of squeezing to fit */
 .lp-body > p{ margin:0; font-size:var(--t-body, 17px); line-height:1.6; color:var(--ink-2); max-width:56ch; }
 .lp-m{ margin:0; border-radius:12px; overflow:hidden; background:var(--paper-2); }
 .lp-m img, .lp-m video{ width:100%; height:auto; }
